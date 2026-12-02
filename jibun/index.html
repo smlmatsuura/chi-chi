@@ -115,6 +115,46 @@ table.body th{font-size:11px;color:var(--sub);font-weight:500}
 .empty{text-align:center;padding:24px 8px}
 .loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--mincho);font-size:20px;z-index:20}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* iPhoneで日付欄が枠からはみ出ないように */
+input[type=date],input[type=time],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+.field,.grid2>*{min-width:0}
+/* 恋愛 */
+:root{--rose:#B4546A;--rose-soft:#F6E7EA}
+.lovec{background:var(--rose-soft);border-color:#EACCD3}
+.lovec .big{font-family:var(--mincho);font-size:30px;font-weight:700;color:var(--rose);line-height:1.2}
+.lovec .big small{font-size:15px;color:var(--ink);margin:0 4px}
+.lovec p{margin:6px 0 0;font-size:14px;line-height:1.6}
+.yhead{display:flex;align-items:baseline;gap:10px;margin:16px 0 4px}
+.yhead b{font-family:var(--mincho);font-size:22px;color:var(--rose)}
+.ynote{font-size:13px;line-height:1.6;background:var(--rose-soft);border-radius:10px;padding:8px 10px;margin:6px 0}
+.rrow{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:none}
+.ck{flex:1;display:flex;gap:10px;align-items:flex-start;background:none;border:none;text-align:left;padding:10px 0;cursor:pointer;min-height:44px;font-size:14px;line-height:1.55}
+.ck .box{flex:none;width:22px;height:22px;border:1.5px solid var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:1px}
+.ck[aria-pressed=true] .box{background:var(--rose);border-color:var(--rose)}
+.ck[aria-pressed=true] .t{text-decoration:line-through;color:var(--sub)}
+.ck .ym{display:block;font-size:12px;color:var(--rose);font-weight:700}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1}
+.addrow .btn{flex:none}
+.pyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:8px}
+.pyc{background:#F7F4EF;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5}
+.pyc b{font-size:14px}
+.fbig{font-family:var(--mincho);font-size:22px;font-weight:700;color:var(--rose)}
+.tarot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.tc{background:linear-gradient(170deg,#4A2B3A,#8A3E57);color:#FBEFF2;border-radius:14px;padding:14px;min-height:150px;animation:tflip .45s ease}
+.tc .pos{font-size:12px;color:#F2C4D1}
+.tc h3{margin:4px 0 6px;font-family:var(--mincho);font-size:19px}
+.tc .rv{font-size:11px;background:rgba(255,255,255,.2);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-family:'Zen Kaku Gothic New',sans-serif}
+.tc p{margin:0;font-size:13px;line-height:1.6}
+@keyframes tflip{from{transform:rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.tc{animation:none}}
+.chip.love[aria-pressed=true]{background:var(--rose);border-color:var(--rose)}
+.moods.love button[aria-pressed=true]{background:var(--rose);border-color:var(--rose)}
+.prompt.love{border-color:var(--rose)}.prompt.love .label{color:var(--rose)}
+.field select,select#kAfter{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#FFFEFC;font-size:16px;min-height:44px;color:var(--ink)}
+.btn.rose{background:var(--rose);border-color:var(--rose)}
 </style>
 </head>
 <body>
@@ -196,9 +236,145 @@ var TIPS=[
 ['気持ち','体重以外の変化を見る','服がゆるくなった、階段が楽になった、肌の調子が良い。数字以外の変化も立派な成果です。'],
 ['気持ち','比べるのは過去の自分','他の人と比べず、1か月前の自分と比べましょう。少しでも前に進んでいれば十分です。'],
 ['気持ち','ごほうびを決めておく','目標を達成したら新しい服、など楽しみを用意しておくと、続けるモチベーションになります。'],
-['気持ち','休むのも大事','疲れている日は、しっかり休むのが正解。休んだ分、次に頑張れます。']
+['気持ち','休むのも大事','疲れている日は、しっかり休むのが正解。休んだ分、次に頑張れます。'],
+['恋愛','「私は」で伝える','「なんで決めてくれへんの」より「私は先が見えなくてしんどい」。主語を自分にすると責められていると感じにくく、話を聞いてもらいやすくなります。'],
+['恋愛','話し合いは落ち着いた時に','疲れている夜やケンカの直後は避けて、時間に余裕がある時に。LINEより顔を見て話すほうが伝わります。'],
+['恋愛','返事の期限を決める','大事な話は、その場で答えを迫らなくてOK。「いつまでに返事をくれる？」と期限だけ決めておくと、宙ぶらりんになりません。'],
+['恋愛','言葉と行動の両方を見る','約束の言葉だけでなく、そのあとの行動が伴っているかも見ていきましょう。安心は行動から生まれます。'],
+['恋愛','ひとりの時間も大切に','仕事も家庭も一緒になると、気を張りっぱなしになりがち。自分だけの時間を予定に入れておきましょう。'],
+['恋愛','我慢をためない','小さなモヤモヤは小さいうちに伝えるほうが楽。ためてから伝えると、言い方もきつくなりがちです。'],
+['恋愛','感謝は口に出す','「ありがとう」を言葉にすると、相手も同じように返してくれやすくなります。'],
+['恋愛','お金の話も早めに','結婚や一緒に働くことを考えるなら、生活費・給料・貯金の考え方を早めに話しておくと、あとで揉めにくくなります。'],
+['恋愛','子どもたちの気持ちも聞く','家族の形が変わるときは、子どもたちにも思いがあります。決まってから伝えるより、早めに少しずつ話しておくと安心です。'],
+['恋愛','自分を大事にする','自分の気持ちや時間を大事にしている姿は、相手にとっても魅力的に映ります。'],
+['恋愛','先に結論を伝える','大事な話は「結婚したいと思ってる」のように結論から。前置きが長いと、相手は身構えてしまいます。'],
+['恋愛','相手の話を最後まで聞く','反論したくなっても、まずは最後まで聞いてから。「そう思ってたんやね」と受け止めると、本音が出てきやすくなります。'],
+['恋愛','「いつか」を「いつ」に','「そのうち」「落ち着いたら」は先延ばしのサイン。月や年など、具体的な時期で話すと前に進みます。'],
+['恋愛','ふたりだけの時間をつくる','忙しい時期こそ、月に1回でもふたりで出かける日を。仕事や家族の話をしない時間も大切です。'],
+['恋愛','記念日を大事にする','大げさなことでなくてOK。覚えていてくれる、それだけで「大切にされている」と感じられます。'],
+['恋愛','比べない','よその夫婦やカップルと比べず、ふたりに合った形を探しましょう。正解はひとつではありません。'],
+['恋愛','仕事とプライベートを分ける','一緒に働くなら、家では仕事の話をしない時間を決めておくと、気持ちを切り替えやすくなります。'],
+['恋愛','ケンカのあとは早めに','意地を張って長引かせるより、落ち着いたら「さっきはごめん」とひとこと。仲直りは早いほど楽です。'],
+['恋愛','約束を紙に書く','話し合いで決まったことは、日付と一緒にメモを。あとで「言った・言わない」にならずに済みます。'],
+['恋愛','不安は確かめる','ひとりで想像して不安をふくらませるより、聞けることは聞いてみる。確かめれば小さくなる不安も多いです。'],
+['恋愛','笑顔は最強の自分磨き','よく笑う人のまわりには、自然と人が集まります。今日いちばん笑ったことを思い出してみて。'],
+['恋愛','ゆずれないことを決めておく','全部を我慢する必要はありません。これだけはゆずれない、を2〜3個決めておくと、迷ったときの軸になります。'],
+['食事','朝ごはんを食べる','朝に少しでも食べると、昼や夜のドカ食いを防ぎやすくなります。ヨーグルトやゆで卵、バナナだけでもOK。'],
+['食事','お皿を小さくする','同じ量でも、小さめのお皿に盛ると満足感が出やすくなります。'],
+['食事','作り置きで楽をする','忙しい日のためにゆで卵・野菜スープ・鶏むね肉などを作り置きしておくと、コンビニに頼る回数が減ります。'],
+['食事','ながら食べをやめる','スマホやテレビを見ながらだと、食べた量に気づきにくくなります。食事の時間は食事に集中を。'],
+['食事','味噌汁に野菜をプラス','わかめ・きのこ・小松菜など、いつもの味噌汁に1種類足すだけで、野菜と満足感が増えます。'],
+['食事','コンビニの選び方','サラダチキン・ゆで卵・おにぎり1個・野菜スープの組み合わせは、手軽でバランスがとりやすい定番です。'],
+['筋トレ','階段は筋トレ','階段を使うだけで、太ももとお尻の筋トレになります。エレベーターの前で思い出して。'],
+['筋トレ','歯みがき中にかかとの上げ下げ','歯をみがく2〜3分、かかとを上げ下げするだけで、ふくらはぎが鍛えられて、むくみ対策にもなります。'],
+['筋トレ','二の腕には壁腕立て','壁に手をついて腕立てをするだけでも、二の腕や胸まわりに効きます。体力に自信がない日もできます。'],
+['筋トレ','続けるコツは時間を決める','「夜お風呂の前」など、やるタイミングを決めておくと、習慣になりやすくなります。'],
+['有酸素','買い物ついでに歩く','スーパーはひとつ遠い店へ、駐車場は入り口から遠い場所へ。日常の中で歩数を稼ぎましょう。'],
+['有酸素','休みの日は散歩を','休みの日に30分の散歩を。景色を見ながら歩くと、気分転換にもなります。'],
+['有酸素','音楽でテンポアップ','テンポの速い曲を聞きながら歩くと、自然と早歩きになります。'],
+['生活','寝る前のスマホを控える','画面の光は眠りを浅くします。寝る30分前にはスマホを置いて、ストレッチや読書に。'],
+['生活','朝の光を浴びる','起きたらカーテンを開けて朝日を浴びると、体内時計が整って夜に眠りやすくなります。'],
+['生活','むくみ対策','長時間の立ち仕事や座りっぱなしの日は、足首を回したり、寝る前に足を少し高くして休むとすっきりします。'],
+['生活','肌も体の一部','睡眠・水分・タンパク質は、肌の調子にもつながります。体を整えると、見た目にも出てきます。'],
+['生活','香りでリラックス','好きな香りは気持ちを切り替えるスイッチになります。疲れた日こそ、自分の好きな香りを。'],
+['気持ち','できたことを数える','できなかったことより、できたことを数えましょう。水を多めに飲めた、それも立派な一歩です。'],
+['気持ち','がんばる自分をほめる','仕事も家事も子育ても、毎日こなしているだけですごいこと。たまには自分をほめてあげて。'],
+['気持ち','疲れたら頼る','全部ひとりでやろうとしなくて大丈夫。頼れる人に頼るのも、大事な力です。'],
+['気持ち','目標を見える場所に','目標を書いた紙をスマホの待ち受けや冷蔵庫に。毎日目に入ると、気持ちを保ちやすくなります。'],
+['気持ち','1日1つだけ','やることが多くて動けない日は、「今日はこれだけ」を1つ決めてやれば十分です。']
 ];
 var TIP_CATS=['食事','筋トレ','有酸素','生活','気持ち'];
+
+/* ================= 恋愛・結婚 ================= */
+var DEFAULT_ROAD=[
+  ['2027-01','ててと本気で話す（結婚したい気持ちと、2030年3月までという期限を伝える）'],
+  ['2027-03','ててから返事をもらう（3/30はちえの誕生日）'],
+  ['2027-04','ててが法人化。ちえは社員に（今の仕事を辞める）'],
+  ['2027-04','てての娘さんが高校入学'],
+  ['2028-08','約束を形にする（婚約・両家へのあいさつ・住まいの話）'],
+  ['2029-01','新生活の準備（住む場所・家族の形を決める）'],
+  ['2030-03','てての娘さんが高校卒業'],
+  ['2030-04','入籍・新生活スタート（目標）']
+];
+var DEFAULT_TODO=['ててに「結婚したい」と伝える（1〜3月）','「2030年3月までに結婚」の期限を伝える','ててに返事の期限を決めてもらう','社員になる条件（給料・立場）を書面にする','SMLを閉じずに休業にできるか確認する','婚約・あいさつ・住まいの話を始める（2028年〜）'];
+var CHECKPOINTS=[['2027-07','【確認】ててからはっきりした返事が出ている'],['2028-12','【確認】婚約・両家へのあいさつ・住まいの話が実際に動いている'],['2029-12','【確認】新居や籍を入れる日が具体的に決まっている']];
+var CRITERIA=[
+  ['🟢','続ける','「絶対する」に時期がつく。「2030年3月に結婚しよう」「娘が卒業したら籍を入れる」のように、いつかを言葉にしてくれる。'],
+  ['🟡','様子を見る','時期はまだ考え中。でも「いつまでに決めるか」は約束してくれる（例：夏までに）。その期限が来ても決まらなければ🔴として考える。'],
+  ['🔴','考え直す','「絶対する」とは言うけど、時期の話になると毎回はぐらかす。話をそらす・怒る・期限を決めることすら嫌がる。']
+];
+var DEFAULT_POINTS=['結婚したいと思っていること（10年ずっと変わっていない）','2030年3月（娘さんの高校卒業）までに結婚したい','いつまでに返事をくれるか決めてほしい','会社に入る前に、結婚のこともはっきりさせたい','社員になる条件（給料・立場）を書面にしたい'];
+var YEAR_NOTE={
+  2026:'土星が牡羊座に入り、生き方を組み直す時期。答えを急がず、本音を整理する年。',
+  2027:'決断の年。7月までは気持ちを伝えやすい。会社に入る前に、結婚の約束もセットで話す。',
+  2028:'区切りの年。8月から結婚運のピーク。約束を形にしていく。',
+  2029:'始まりの年。秋まで結婚運のピークが続く。新生活の段取りを。',
+  2030:'約束の年。ちえは「結びつき」、ててには「家庭」の年。'
+};
+var LOVE_TAGS=['デート','話し合い','将来の話','うれしい','モヤモヤ','ケンカ','仲直り','ひとり時間'];
+var HEARTS=['しんどい','モヤモヤ','ふつう','いい感じ','しあわせ'];
+var LOVE_PROMPTS=['ててのどんなところが好き？','最近うれしかったことは？','モヤモヤしていることを正直に','2030年の春、どんな気持ちでいたい？','ててに伝えたいこと','我慢しすぎていることはない？','ふたりで行きたい場所','今日、自分を大事にできた？','結婚したらやりたいこと','ててにしてほしいこと','ててにしてあげたいこと','ひとりの時間に何をした？','安心できたのはどんな時？','10年前の自分にひとこと','今の気持ちを点数にすると？'];
+var LOVE_VISION=['2030年の春、どんな私でいたい？','結婚の日、どんな姿でいたい？（体・見た目）','ててに約束してほしいこと（ゆずれないこと）','自分のために続けたいこと','3年後のふたりは、どんな毎日を送ってる？'];
+var LP_TXT={1:'リーダー。自分で道を切り開く',2:'協調と思いやりの人',3:'明るく表現する人',4:'コツコツ土台を作る人',5:'自由と変化の人。動くほど輝く',6:'愛情深く、家族を守る人',7:'深く考える探究者',8:'仕事とお金に強い実力者',9:'大きな心で人を包む人',11:'繊細で直感が鋭い。調和を大事にする',22:'大きなことを形にする人',33:'無償の愛の人'};
+var PY_TXT={1:'始まり。新しいことを始める',2:'結びつき。パートナーと協力',3:'楽しむ。広がる・表現する',4:'土台。コツコツ固める',5:'変化。動いて自由に',6:'家庭・愛情。家族のことを決める',7:'内省。立ち止まって考える',8:'決断と結果。仕事とお金',9:'区切り。手放して整理',11:'直感と結びつき（2の特別版）',22:'大きな土台づくり（4の特別版）',33:'愛情と家庭（6の特別版）'};
+var SIGNS=[['山羊座',1,19,'地'],['水瓶座',2,18,'風'],['魚座',3,20,'水'],['牡羊座',4,19,'火'],['牡牛座',5,20,'地'],['双子座',6,21,'風'],['蟹座',7,22,'水'],['獅子座',8,22,'火'],['乙女座',9,22,'地'],['天秤座',10,23,'風'],['蠍座',11,22,'水'],['射手座',12,21,'火'],['山羊座',12,31,'地']];
+var SIGN_ORDER=['牡羊座','牡牛座','双子座','蟹座','獅子座','乙女座','天秤座','蠍座','射手座','山羊座','水瓶座','魚座'];
+var SIGN_TXT={'牡羊座':'行動力のかたまり。決めたらまっすぐ','牡牛座':'穏やかで粘り強い。安心を大事に','双子座':'好奇心旺盛で話し上手','蟹座':'情が深く、家族を守る人','獅子座':'明るく堂々。周りを照らす人','乙女座':'細やかで、よく気がつく働き者','天秤座':'バランス感覚とセンスの人','蠍座':'一途で、深く愛する人','射手座':'自由で前向きな冒険家','山羊座':'責任感が強く、慎重で誠実','水瓶座':'自分らしさを大事にする独創派','魚座':'やさしく感受性ゆたか'};
+var COMP_TXT={0:['似たもの同士','わかり合える。似すぎてぶつかることも'],1:['となりの星','違いが刺激に。補い合える関係'],2:['仲良し','会話がはずむ、気楽でいい相性'],3:['ペースの違う二人','ぶつかりやすいけど、乗り越えたら強い絆に'],4:['最高の相性','自然体でいられる、心地いい関係'],5:['学び合う二人','歩み寄りが大事。時間をかけて深まる'],6:['引かれ合う二人','正反対だから惹かれる。バランスが鍵']};
+/* [名前, 正位置（全体・仕事）, 逆位置, 正位置（恋愛）] */
+var TAROT=[
+['愚者','自由な一歩。考えすぎずに飛び込んで','無計画に注意。足元を確認して','素直な気持ちで向き合うと進展'],
+['魔術師','始めるなら今。準備は整ってる','空回り。言葉だけにならないように','自分から動くと流れが変わる'],
+['女教皇','直感を信じて。静かに見極める時','感情的になりやすい。一呼吸おいて','焦らず、相手の本音を見極めて'],
+['女帝','豊かさと愛情に恵まれる','甘えすぎ・与えすぎに注意','大切にされる。愛情が実る'],
+['皇帝','責任と安定。しっかり決める','頑固さが壁に。柔らかく','頼れる関係。形を作る話がしやすい'],
+['教皇','信頼と約束。正式な形に','形だけにならないように','結婚や約束の話に縁がある'],
+['恋人','大切な選択。心で選んで','迷い。気持ちと行動がずれてる','心が通じ合う。選ぶのは自分'],
+['戦車','前進あるのみ。勝ち取れる','焦りすぎ。方向を確かめて','自分から動けば手に入る'],
+['力','やさしい強さで乗り越えられる','自信が揺らぎやすい','包み込むような愛が相手を変える'],
+['隠者','ひとりで考える時間が必要','孤立しないように','答えは自分の中にある'],
+['運命の輪','転機。流れが変わる','タイミングがずれる。待つ時','関係が動き出すタイミング'],
+['正義','はっきりさせる時。公平に','バランスが崩れてる','本音を伝えて、筋を通す'],
+['吊るされた男','今は待つ。視点を変えて','我慢のしすぎに注意','見方を変えると答えが見える'],
+['死神','終わりと再生。新しい扉','変化を怖がって止まってる','古い形を終えて、新しい関係へ'],
+['節制','調和。少しずつ混ざり合う','バランスの乱れ','歩み寄りで穏やかに深まる'],
+['悪魔','執着に気づいて','しがらみから抜け出せる','情に流されず、自分を大事に'],
+['塔','突然の変化。目が覚める','崩れる前に手を打てる','揺さぶりが本音を引き出す'],
+['星','希望。願いが届く','自信をなくしがち。大丈夫','理想を言葉にすると叶いやすい'],
+['月','不安と迷い。見えない部分も','霧が晴れていく','不安は確かめれば小さくなる'],
+['太陽','大成功。明るい未来','少し曇るけど基本は吉','オープンで幸せな関係'],
+['審判','復活と決断。呼ばれる時','決めきれない','もう一度向き合うと答えが出る'],
+['世界','完成。ひとつのゴール','あと一歩。最後まで','関係がひとつの形になる']
+];
+var TOPICS=[['love','恋愛'],['work','仕事・お金'],['all','全体']];
+function nred(n){while(n>9&&n!==11&&n!==22&&n!==33){n=String(n).split('').reduce(function(a,b){return a+(+b)},0)}return n}
+function dsum(s){return String(s).replace(/\D/g,'').split('').reduce(function(a,b){return a+(+b)},0)}
+function nshow(n){return n===11?'11（2）':n===22?'22（4）':n===33?'33（6）':String(n)}
+function lifePath(bd){return nred(dsum(bd))}
+function pyear(bd,Y){return nred(dsum(bd.slice(5))+dsum(Y))}
+function zodiac(bd){var m=+bd.slice(5,7),d=+bd.slice(8,10);for(var i=0;i<SIGNS.length;i++){var s=SIGNS[i];if(m<s[1]||(m===s[1]&&d<=s[2]))return s}return SIGNS[0]}
+function validBd(s){return /^\d{4}-\d\d-\d\d$/.test(s||'')}
+/* 子どもの学年（4/2〜翌4/1生まれが同じ学年） */
+var AFTER=[['univ','大学（4年）'],['short','短大・専門（2年）'],['work','就職'],['none','未定']];
+function kidStart(bd){var y=+bd.slice(0,4),m=+bd.slice(5,7),d=+bd.slice(8,10);return (m>4||(m===4&&d>=2))?y+7:y+6}
+function schoolYear(){var d=new Date();return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1}
+function gradeLabel(k){
+  var g=schoolYear()-kidStart(k.bd)+1;
+  if(g<1)return '未就学';if(g<=6)return '小学'+g+'年';if(g<=9)return '中学'+(g-6)+'年';if(g<=12)return '高校'+(g-9)+'年';
+  var a=g-12;
+  if(k.after==='univ'&&a<=4)return '大学'+a+'年';
+  if(k.after==='short'&&a<=2)return '短大・専門'+a+'年';
+  if(k.after==='none')return '高校卒業後'+a+'年目';
+  return '社会人';
+}
+function kidEvents(k){
+  if(!validBd(k.bd))return [];
+  var E=kidStart(k.bd), ev=[[E+6+'-04','中学入学'],[E+9+'-04','高校入学'],[E+12+'-03','高校卒業'],[E+14+'-01','二十歳のつどい']];
+  if(k.after==='univ')ev.push([E+12+'-04','大学入学'],[E+16+'-03','大学卒業']);
+  if(k.after==='short')ev.push([E+12+'-04','短大・専門に入学'],[E+14+'-03','短大・専門を卒業']);
+  if(k.after==='work')ev.push([E+12+'-04','就職']);
+  return ev.map(function(x){return {when:x[0],title:k.name+'：'+x[1],kid:true}});
+}
 
 /* ================= 日付 ================= */
 function pad(n){return (n<10?'0':'')+n}
@@ -227,9 +403,28 @@ function profile(){
   var p=docs.profile;
   if(!p){p={vision:['','','','',''],goal:{}};docs.profile=p}
   if(!p.goal)p.goal={};
+  p.sex='f';
   if(!p.vision)p.vision=['','','','',''];
   return p;
 }
+function loveData(){
+  var L=docs.love, i=0;
+  if(!L){
+    L={target:'2030-03-31',me:'1988-03-30',him:'1981-01-18',vision:['','','','',''],
+      road:DEFAULT_ROAD.map(function(r){i++;return {id:'r'+i,when:r[0],title:r[1],done:false}}),
+      todo:DEFAULT_TODO.map(function(t){i++;return {id:'t'+i,t:t,done:false}})};
+    docs.love=L;
+  }
+  if(!L.talk){var j=0;L.talk={points:DEFAULT_POINTS.map(function(t){j++;return {id:'p'+j,t:t,done:false}}),notes:[]}}
+  if(!L.road)L.road=[];
+  if(!L.ck2){L.ck2=1;CHECKPOINTS.forEach(function(c,i){if(!L.road.some(function(r){return r.title===c[1]}))L.road.push({id:'c'+i+Date.now(),when:c[0],title:c[1],done:false})})}if(!L.todo)L.todo=[];if(!L.kids)L.kids=[];if(!L.vision)L.vision=['','','','',''];
+  return L;
+}
+function loveEntries(){
+  return Object.keys(docs).filter(function(k){return /^l-/.test(k)}).map(function(k){return docs[k]}).sort(function(a,b){return a.at<b.at?1:-1});
+}
+function roadSorted(){return loveData().road.slice().sort(function(a,b){return a.when<b.when?-1:a.when>b.when?1:0})}
+function ymJa(s){return s.slice(0,4)+'年'+(+s.slice(5,7))+'月'}
 /* 旧バージョン（毎日形式）の記録を、新しい記録に引き継ぐ */
 function migrate(){
   var meta=docs.meta||{};
@@ -279,6 +474,7 @@ var ICON={
   log:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>',
   body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
   adv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+  love:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>',
   me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   pen:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg>',
   back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
@@ -432,6 +628,27 @@ function buildAdvice(){
   if(es.length){var gap=diffDays(es[0].at,t);if(gap>=7)add('tip','記録',gap+'日ぶりですね','気が向いたときで大丈夫。体重だけ、ひとことだけでも書いておくと、あとで流れが見えて役に立ちます。')}
   else add('tip','記録','まずは1回書いてみましょう','ホームの「書く」から、体重やひとことを記録できます。書いた日の日付は自動で入ります。');
 
+  // --- 恋愛・結婚 ---
+  var L=loveData(), ym=t.slice(0,7), nx=null, nm=addDays(t,31).slice(0,7);
+  roadSorted().some(function(r){if(!r.done){nx=r;return true}return false});
+  if(nx){
+    if(nx.when<ym)add('warn','恋愛','予定の時期が過ぎています','「'+nx.title+'」は'+ymJa(nx.when)+'の予定でした。できていたら恋愛タブでチェックを、まだなら新しい時期を決め直しましょう。');
+    else if(nx.when<=nm)add('tip','恋愛','もうすぐ：'+nx.title,ymJa(nx.when)+'の予定です。何を伝えたいか、先にメモしておくと落ち着いて動けます。');
+  }
+  if(t<'2027-04-01'&&!(L.vision[2]||'').trim())add('tip','恋愛','話し合いの前に書いておこう','「私」タブの「ててに約束してほしいこと」が空欄です。ゆずれないことを先に言葉にしておくと、本番で迷わず伝えられます。');
+  var left=diffDays(t,L.target);
+  if(left>0&&left<=365)add('tip','恋愛','約束の日まで1年を切りました','あと'+left+'日。住まい・お金・子どもたちのことなど、新生活の段取りを具体的に進める時期です。');
+  if(p.goal.deadline&&p.goal.deadline!==L.target)add('tip','目標','期限をそろえてみる？','からだの目標の期限と約束の日がちがいます。「私」タブでそろえると、目標がひとつにまとまります。');
+  var td=L.todo.filter(function(x){return x.done}).length;
+  if(L.todo.length&&td>=Math.ceil(L.todo.length/2))add('good','恋愛','やることが進んでいます','やることチェックが'+td+' / '+L.todo.length+'まで進みました。一歩ずつ、ちゃんと前に進んでいます。');
+  var les=loveEntries(), l10=les.slice(0,10), lh=les.slice(0,5).map(function(e){return e.heart}).filter(Boolean);
+  if(lh.length>=3&&avgOf(lh)<=2)add('tip','恋愛','気持ちが沈みがちです','最近の恋愛の記録で、しんどい・モヤモヤが続いています。ひとりで抱え込まず、信頼できる人に話したり、自分のための時間をとったりしてみてください。');
+  else if(lh.length>=3&&avgOf(lh)>=4)add('good','恋愛','いい感じが続いています','最近の記録は「いい感じ」「しあわせ」が多めです。うれしかったことは、ててにも言葉で伝えてみて。');
+  var moya=l10.filter(function(e){return (e.tags||[]).indexOf('モヤモヤ')>=0}).length;
+  if(moya>=3)add('tip','恋愛','モヤモヤが続いています','最近10回のうち'+moya+'回がモヤモヤ。何が引っかかっているのか書き出して、話し合いで伝えることにまとめておきましょう。');
+  if(!les.length)add('tip','恋愛','恋愛の記録を書いてみよう','恋愛タブの「記録」で、ててとのことや自分の気持ちを残せます。続けると、自分の本音が見えてきます。');
+  else{var lg=diffDays(les[0].at,t);if(lg>=14)add('tip','恋愛','恋愛の記録、'+lg+'日ぶりです','ひとことだけでも大丈夫。気持ちの流れが見えると、話し合いのときに役立ちます。')}
+
   var order={warn:0,tip:1,good:2};
   out.sort(function(a,b){return order[a[0]]-order[b[0]]});
   return out;
@@ -453,19 +670,19 @@ function advHtml(items){
 function tipHtml(items){return advHtml(items.map(function(t){return ['tip',t[0],t[1],t[2]]}))}
 
 /* ================= 画面 ================= */
-var state={tab:'home',range:90,tipCat:'食事',ibMetric:'weight',edit:null,from:'home'};
-var TABS=[['home','ホーム'],['log','記録'],['body','からだ'],['adv','アドバイス'],['me','私']];
+var state={tab:'home',range:90,tipCat:'食事',ibMetric:'weight',edit:null,from:'home',loveSec:'road',ledit:null,tTopic:'love',tarot:null};
+var TABS=[['home','ホーム'],['log','記録'],['body','からだ'],['love','恋愛'],['me','私']];
 function renderTabs(){
   document.getElementById('tabs').innerHTML=TABS.map(function(t){
-    var cur=state.tab===t[0]||(state.tab==='write'&&state.from===t[0]);
+    var cur=state.tab===t[0]||(state.tab==='adv'&&t[0]==='home')||(state.tab==='write'&&state.from===t[0])||(state.tab==='lwrite'&&t[0]==='love');
     return '<button type="button" data-tab="'+t[0]+'"'+(cur?' aria-current="page"':'')+'>'+ICON[t[0]]+'<span>'+t[1]+'</span></button>';
   }).join('');
 }
 function render(keep){
   var y=window.scrollY;renderTabs();
-  var titles={home:'ホーム',log:'記録',body:'からだ',adv:'アドバイス',me:'私',write:state.edit&&state.edit.isNew?'書く':'記録を編集'};
+  var titles={home:'ホーム',log:'記録',body:'からだ',love:'恋愛',adv:'アドバイス',me:'私',write:state.edit&&state.edit.isNew?'書く':'記録を編集',lwrite:state.ledit&&state.ledit.isNew?'恋愛の記録':'恋愛の記録を編集'};
   document.getElementById('title').textContent=titles[state.tab];
-  document.getElementById('view').innerHTML={home:vHome,log:vLog,body:vBody,adv:vAdv,me:vMe,write:vWrite}[state.tab]();
+  document.getElementById('view').innerHTML={home:vHome,log:vLog,body:vBody,love:vLove,adv:vAdv,me:vMe,write:vWrite,lwrite:vLWrite}[state.tab]();
   window.scrollTo(0,keep?y:0);
 }
 function openWrite(e){
@@ -490,8 +707,9 @@ function vHome(){
   h+='<div class="stat"><b>'+(lw&&goal!=null?Math.max(0,lw.w-goal).toFixed(1):(lw&&first&&ws.length>1?((lw.w-first.w>0?'+':'')+(lw.w-first.w).toFixed(1)):'—'))+'</b><span>'+(goal!=null?'目標まで kg':'はじめから kg')+'</span></div>';
   h+='<div class="stat"><b>'+(lf?lf.v.toFixed(1):'—')+'</b><span>体脂肪率 %'+(lf?'（'+md(lf.date)+'）':'')+'</span></div>';
   h+='</div></section>';
+  h+=loveCount(true);
   var adv=buildAdvice().slice(0,3);
-  h+='<section class="card"><h2>あなたへのアドバイス</h2>'+advHtml(adv)+'<div style="text-align:right"><button type="button" class="linkbtn" data-tab="adv">アドバイスをもっと見る</button></div></section>';
+  h+='<section class="card"><h2>あなたへのアドバイス</h2>'+advHtml(adv)+'<div style="text-align:right"><button type="button" class="linkbtn" data-tab="adv">アドバイスをすべて見る（'+buildAdvice().length+'件）</button></div></section>';
   h+='<section class="card"><h2>今日のヒント</h2>'+tipHtml(dailyTips(1))+'</section>';
   if(es.length){
     h+='<section class="card"><h2>最近の記録</h2>'+es.slice(0,2).map(entryRow).join('')+'<div style="text-align:right"><button type="button" class="linkbtn" data-tab="log">すべての記録</button></div></section>';
@@ -598,25 +816,172 @@ function ibHist(list){
   return h+'</tbody></table></div>';
 }
 
+/* 恋愛 */
+function loveCount(home){
+  var L=loveData(), left=diffDays(today(),L.target), next=null;
+  roadSorted().some(function(r){if(!r.done){next=r;return true}return false});
+  var h='<section class="card lovec"><div class="muted">約束の春（'+ymJa(L.target)+'）まで</div>';
+  h+=left>0?'<div class="big"><small>あと</small>'+left+'<small>日</small></div>':'<div class="big">約束の春になりました</div>';
+  if(next)h+='<p>次の一歩：<b>'+ymJa(next.when)+'</b>　'+esc(next.title)+'</p>';
+  if(home)h+='<div style="text-align:right"><button type="button" class="linkbtn" data-tab="love" style="color:var(--rose)">恋愛のページへ</button></div>';
+  return h+'</section>';
+}
+function vLove(){
+  var h=loveCount(false);
+  h+='<div class="mchips" role="group" aria-label="恋愛のページ">';
+  [['road','ロードマップ'],['log','記録'],['talk','話し合い'],['kids','家族']].forEach(function(s){h+='<button type="button" data-act="loveSec" data-v="'+s[0]+'" aria-pressed="'+(state.loveSec===s[0])+'">'+s[1]+'</button>'});
+  h+='</div>';
+  return h+({road:vRoad,log:vLLog,talk:vTalk,kids:vKids}[state.loveSec]||vRoad)();
+}
+function vTalk(){
+  var L=loveData(), T=L.talk, ng=(L.vision[2]||'').trim();
+  var h='<section class="card"><h2>伝えたいこと<small>伝えたらチェック</small></h2>';
+  h+=T.points.length?T.points.map(function(x){return '<div class="rrow"><button type="button" class="ck" data-act="ptDone" data-v="'+esc(x.id)+'" aria-pressed="'+!!x.done+'"><span class="box" aria-hidden="true">✓</span><span class="t">'+esc(x.t)+'</span></button><button type="button" class="linkbtn" data-act="ptDel" data-v="'+esc(x.id)+'" aria-label="この項目を消す" style="color:var(--sub)">消す</button></div>'}).join(''):'<p class="muted">まだありません。</p>';
+  h+='<div class="addrow"><label class="sr" for="ptText">伝えたいこと</label><input id="ptText" type="text" placeholder="伝えたいことを追加"><button type="button" class="btn rose" data-act="ptAdd">追加</button></div>';
+  h+='</section><section class="card" style="border-color:#EACCD3"><h2>答えを聞いたら、どうするか</h2><p style="margin:0 0 6px;font-size:14px;line-height:1.7">結婚は「絶対する」と約束してもらっている。だから話し合いのテーマは<b>「いつするか」</b>。時期をもらうのは、ててを疑うことではなく、その言葉を形にしてもらうこと。</p>';
+  CRITERIA.forEach(function(c){h+='<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+c[0]+' '+c[1]+'</b><p style="margin:2px 0 0;font-size:14px;line-height:1.7">'+c[2]+'</p></div>'});
+  h+='<h3>待つと決めても、途中で確認する</h3><p style="margin:0;font-size:14px;line-height:1.8">2027年夏まで：返事が出ている<br>2028年中：婚約・あいさつ・住まいが実際に動いている<br>2029年中：新居や籍を入れる日が決まっている</p><p class="muted" style="margin:6px 0 0;font-size:12px">ロードマップにも【確認】として入っています。どこかで止まったら、考え直すタイミング。</p>';
+  h+='<h3>仕事のこと</h3><p style="margin:0;font-size:14px;line-height:1.8">恋愛がどうなっても、仕事は一緒に続けたい。だから仕事は恋愛と切り分けて、条件（給料・立場・辞めるときのこと）を最初に書面にしておく。</p>';
+  h+='<h3>ゆずれないこと</h3>'+(ng?'<p style="margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(ng)+'</p>':'<p class="muted" style="margin:0">「私」タブの「ててに約束してほしいこと」に書くと、ここにも出ます。</p>')+'</section>';
+  h+='<section class="card"><h2>話し合いの記録</h2><div class="field"><label for="tkDate">話した日</label><input id="tkDate" type="date" value="'+today()+'"></div>';
+  [['tkDecided','決まったこと','例：2030年3月までに結婚する。返事は3月までにもらう'],['tkHis','ててが言ったこと',''],['tkMine','自分の気持ち・次にやること','']].forEach(function(f){h+='<div class="field" style="margin-top:10px"><label for="'+f[0]+'">'+f[1]+'</label><textarea id="'+f[0]+'" class="short" placeholder="'+f[2]+'"></textarea></div>'});
+  h+='<div style="margin-top:10px"><button type="button" class="btn rose" data-act="tkAdd">記録する</button></div><p class="muted" id="tkMsg" style="margin:6px 0 0"></p></section>';
+  if(T.notes.length){
+    h+='<section class="card"><h2>これまでの話し合い<small>'+T.notes.length+'回</small></h2>';
+    T.notes.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(n){
+      h+='<div style="border-bottom:1px solid var(--line);padding:10px 0"><div class="when" style="font-family:var(--mincho);font-weight:700;display:flex;justify-content:space-between;align-items:center">'+fmtAt(n.date)+'<button type="button" class="linkbtn" data-act="tkDel" data-v="'+esc(n.id)+'" style="color:var(--sub)">消す</button></div>';
+      [['決まったこと',n.decided],['ててが言ったこと',n.his],['自分の気持ち・次にやること',n.mine]].forEach(function(r){if(r[1])h+='<div style="margin-top:6px"><span class="tag" style="background:var(--rose-soft)">'+r[0]+'</span><p style="margin:4px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(r[1])+'</p></div>'});
+      h+='</div>';
+    });
+    h+='</section>';
+  }
+  return h;
+}
+function vKids(){
+  var L=loveData(), h='<section class="card"><h2>子どもたち<small>このiPhoneの中だけに保存</small></h2>';
+  if(!L.kids.length)h+='<p class="muted">まだ登録がありません。下から追加すると、学年や卒業・進学の予定がロードマップに自動で入ります。</p>';
+  L.kids.forEach(function(k){
+    var z=validBd(k.bd)?zodiac(k.bd)[0]:'';
+    h+='<div style="border-bottom:1px solid var(--line);padding:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b style="font-family:var(--mincho);font-size:18px">'+esc(k.name)+'</b>　<span class="tag" style="background:var(--rose-soft)">'+gradeLabel(k)+'</span></div><button type="button" class="linkbtn" data-act="kidDel" data-v="'+esc(k.id)+'" style="color:var(--sub)">消す</button></div>';
+    h+='<p class="muted" style="margin:4px 0 6px">'+esc(k.bd.replace(/-/g,'/'))+'生まれ</p>';
+    h+='<div class="field"><label for="ka_'+esc(k.id)+'">高校のあと</label><select id="ka_'+esc(k.id)+'" data-kidafter="'+esc(k.id)+'">'+AFTER.map(function(a){return '<option value="'+a[0]+'"'+(k.after===a[0]?' selected':'')+'>'+a[1]+'</option>'}).join('')+'</select></div></div>';
+  });
+  h+='<h3>追加する</h3><div class="grid2"><div class="field"><label for="kName">呼び方</label><input id="kName" type="text" placeholder="名前・あだ名"></div><div class="field"><label for="kBd">生年月日</label><input id="kBd" type="date"></div></div>';
+  h+='<div class="field" style="margin-top:10px"><label for="kAfter">高校のあと</label><select id="kAfter">'+AFTER.map(function(a){return '<option value="'+a[0]+'">'+a[1]+'</option>'}).join('')+'</select></div>';
+  h+='<div style="margin-top:10px"><button type="button" class="btn rose" data-act="kidAdd">追加</button></div><p class="muted" id="kMsg" style="margin:6px 0 0"></p>';
+  h+='<p class="muted" style="margin:10px 0 0;font-size:12px">学年は4月2日〜翌年4月1日生まれを同じ学年として計算しています。</p></section>';
+  return h;
+}
+function vRoad(){
+  var L=loveData(), rs=roadSorted(), y='', body='', done=rs.filter(function(r){return r.done}).length;
+  var nowYm=today().slice(0,7), endYm=L.target.slice(0,4)+'-12', kev=[];
+  L.kids.forEach(function(k){kidEvents(k).forEach(function(e){if(e.when>=nowYm&&e.when<=endYm)kev.push(e)})});
+  rs=rs.concat(kev).sort(function(a,b){return a.when<b.when?-1:a.when>b.when?1:0});
+  rs.forEach(function(r){
+    var yr=r.when.slice(0,4);
+    if(yr!==y){
+      if(y)body+='</div>';y=yr;
+      body+='<div class="yhead"><b>'+yr+'</b></div>';
+      body+='<div>';
+    }
+    if(r.kid){body+='<div class="rrow"><div class="ck"><span class="box" aria-hidden="true" style="background:var(--ac-soft);border-color:var(--ac-mid);color:var(--ac)">★</span><span><span class="ym" style="color:var(--ac)">'+ymJa(r.when)+'</span>'+esc(r.title)+'</span></div></div>';return}
+    body+='<div class="rrow"><button type="button" class="ck" data-act="roadDone" data-v="'+esc(r.id)+'" aria-pressed="'+!!r.done+'"><span class="box" aria-hidden="true">✓</span><span><span class="ym">'+ymJa(r.when)+'</span><span class="t">'+esc(r.title)+'</span></span></button><button type="button" class="linkbtn" data-act="roadDel" data-v="'+esc(r.id)+'" aria-label="この予定を消す" style="color:var(--sub)">消す</button></div>';
+  });
+  if(y)body+='</div>';
+  var h='<section class="card"><h2>2030年までのロードマップ<small>'+done+' / '+L.road.length+' 達成</small></h2>'+(kev.length?'<p class="muted" style="margin:-4px 0 0;font-size:12px">★は子どもたちの学校の予定（自動）</p>':'')+(rs.length?body:'<p class="muted">まだ予定がありません。下から追加できます。</p>');
+  h+='<h3>予定を追加</h3><div class="field"><label for="rWhen">年月</label><input id="rWhen" type="month" value="'+today().slice(0,7)+'" style="width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#FFFEFC;font-size:16px;min-height:44px"></div>';
+  h+='<div class="addrow"><label class="sr" for="rTitle">予定の内容</label><input id="rTitle" type="text" placeholder="例：両家へのあいさつ"><button type="button" class="btn rose" data-act="roadAdd">追加</button></div><p class="muted" id="rMsg" style="margin:6px 0 0"></p></section>';
+  h+='<section class="card"><h2>やることチェック</h2>';
+  h+=L.todo.length?L.todo.map(function(t){return '<div class="rrow"><button type="button" class="ck" data-act="todoDone" data-v="'+esc(t.id)+'" aria-pressed="'+!!t.done+'"><span class="box" aria-hidden="true">✓</span><span class="t">'+esc(t.t)+'</span></button><button type="button" class="linkbtn" data-act="todoDel" data-v="'+esc(t.id)+'" aria-label="この項目を消す" style="color:var(--sub)">消す</button></div>'}).join(''):'<p class="muted">項目がありません。</p>';
+  h+='<div class="addrow"><label class="sr" for="tText">やること</label><input id="tText" type="text" placeholder="やることを追加"><button type="button" class="btn rose" data-act="todoAdd">追加</button></div></section>';
+  return h;
+}
+function lEntryRow(e){
+  var tags='';
+  if(e.heart)tags+='<span class="tag" style="background:var(--rose-soft)">気持ち：'+HEARTS[e.heart-1]+'</span>';
+  (e.tags||[]).forEach(function(t){tags+='<span class="tag">'+esc(t)+'</span>'});
+  var txt=[e.answer,e.memo].filter(Boolean).join('\n');
+  return '<button type="button" class="entry" data-act="lopen" data-v="'+esc(e.id)+'"><div class="when">'+fmtAt(e.at)+'<small>'+fmtTime(e.at)+'</small></div>'+(tags?'<div class="tags">'+tags+'</div>':'')+(e.answer&&e.prompt>=0?'<div class="q" style="color:var(--rose)">お題：'+esc(LOVE_PROMPTS[e.prompt])+'</div>':'')+(txt?'<div class="txt">'+esc(txt)+'</div>':'')+'</button>';
+}
+function vLLog(){
+  var es=loveEntries();
+  var h='<div style="margin-bottom:12px"><button type="button" class="btn big rose" data-act="lwrite">'+ICON.pen+'恋愛の記録を書く</button></div>';
+  if(!es.length)return h+'<section class="card empty"><p class="muted">ててとのこと、自分の気持ち。<br>書いておくと、話し合いのときに自分の本音が見えてきます。</p></section>';
+  var hs=es.slice(0,10).map(function(e){return e.heart}).filter(Boolean);
+  if(hs.length>=3)h+='<p class="muted" style="margin:0 0 8px">最近'+hs.length+'回の気持ちの平均：<b style="color:var(--rose)">'+HEARTS[Math.round(avgOf(hs))-1]+'</b></p>';
+  var cur='', body='';
+  es.forEach(function(e){var m=e.at.slice(0,7);if(m!==cur){if(cur)body+='</section>';cur=m;body+='<div class="monthhead">'+m.slice(0,4)+'年'+(+m.slice(5,7))+'月</div><section class="card" style="padding:2px 14px">'}body+=lEntryRow(e)});
+  return h+body+'</section><p class="muted" style="text-align:center">'+es.length+'件の記録</p>';
+}
+function openLWrite(e){
+  if(e){state.ledit=JSON.parse(JSON.stringify(e));state.ledit.isNew=false}
+  else state.ledit={id:'l-'+Date.now(),at:nowAt(),heart:0,tags:[],prompt:Math.floor(Math.random()*LOVE_PROMPTS.length),answer:'',memo:'',isNew:true};
+  state.tab='lwrite';render();
+}
+function vLWrite(){
+  var e=state.ledit;
+  var h='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><button type="button" class="iconbtn" data-act="lcancel" aria-label="もどる">'+ICON.back+'</button><div class="stamp" style="flex:1">'+fmtAt(e.at)+'<small style="font-size:13px;color:var(--sub);font-weight:500">'+fmtTime(e.at)+'</small></div></div>';
+  h+='<section class="card"><h2>今の気持ち</h2><div class="moods love">';
+  for(var i=0;i<5;i++)h+='<button type="button" data-act="lheart" data-v="'+(i+1)+'" aria-pressed="'+(e.heart===i+1)+'">'+moodIcon(i)+HEARTS[i]+'</button>';
+  h+='</div><div class="field" style="margin-top:12px"><span class="lb">できごと</span><div class="chips">'+LOVE_TAGS.map(function(t){return '<button type="button" class="chip love" data-act="ltag" data-v="'+esc(t)+'" aria-pressed="'+(e.tags.indexOf(t)>=0)+'">'+esc(t)+'</button>'}).join('')+'</div></div></section>';
+  if(e.prompt<0)e.prompt=0;
+  h+='<section class="card prompt love"><div class="label">お題（答えなくてもOK）</div><div class="q">'+esc(LOVE_PROMPTS[e.prompt])+'</div><label class="sr" for="lAns">お題への答え</label><textarea id="lAns" class="short" data-lw="answer">'+esc(e.answer)+'</textarea><div style="text-align:right"><button type="button" class="linkbtn" data-act="lnext" style="color:var(--rose)">別のお題にする</button></div></section>';
+  h+='<section class="card"><h2>メモ</h2><label class="sr" for="lMemo">メモ</label><textarea id="lMemo" data-lw="memo" placeholder="ててとのこと、気づいたこと、なんでも">'+esc(e.memo)+'</textarea></section>';
+  h+='<div style="margin-bottom:12px"><button type="button" class="btn big rose" data-act="lsave">保存する</button></div>';
+  if(!e.isNew)h+='<div style="text-align:center"><button type="button" class="btn danger" data-act="ldel">この記録を消す</button></div>';
+  return h;
+}
+function vLTarget(){
+  var L=loveData(), p=profile();
+  var h='<section class="card" style="border-color:#EACCD3"><h2>約束の日</h2><div class="field"><label for="lTarget">いつまでに</label><input id="lTarget" type="date" data-love="target" value="'+esc(L.target)+'"></div><p class="muted" style="margin:8px 0 0">てての娘さんの高校卒業（2030年3月）を区切りにしています。</p>';
+  if(p.goal.deadline!==L.target)h+='<div style="margin-top:10px"><button type="button" class="btn ghost" data-act="setBodyDeadline">からだの目標の期限を約束の日にそろえる</button></div>';
+  return h+'</section>';
+}
+function vLVision(){
+  var L=loveData(), h='<section class="card" style="border-color:#EACCD3"><h2>理想のふたり</h2><p class="muted" style="margin:0">迷ったときや、話し合いの前に読み返す場所。</p>';
+  LOVE_VISION.forEach(function(q,i){h+='<div class="vq"><em style="color:var(--rose)">'+pad(i+1)+'</em><label for="lv'+i+'">'+q+'</label></div><textarea id="lv'+i+'" class="short" data-lv="'+i+'">'+esc(L.vision[i])+'</textarea>'});
+  return h+'</section>';
+}
+function fortOne(name,bd){
+  if(!validBd(bd))return '<p class="muted">'+esc(name)+'の生年月日を入れてください。</p>';
+  var z=zodiac(bd), lp=lifePath(bd), ys='';
+  for(var Y=2026;Y<=2030;Y++){var n=pyear(bd,Y);ys+='<div class="pyc"><b>'+Y+'</b>　数秘'+nshow(n)+'<br>'+(PY_TXT[n]||'')+'</div>'}
+  return '<h3>'+esc(name)+'</h3><div class="fbig">'+z[0]+'・運命数 '+nshow(lp)+'</div><p class="muted" style="margin:4px 0 0">'+SIGN_TXT[z[0]]+'。'+LP_TXT[lp]+'。</p><div class="pyg">'+ys+'</div>';
+}
+function vFort(){
+  var L=loveData(), h='<section class="card"><h2>生年月日で占う</h2><div class="grid2"><div class="field"><label for="fMe">ちえ</label><input id="fMe" type="date" data-love="me" value="'+esc(L.me)+'"></div><div class="field"><label for="fHim">てて</label><input id="fHim" type="date" data-love="him" value="'+esc(L.him)+'"></div></div>';
+  h+=fortOne('ちえ',L.me)+fortOne('てて',L.him);
+  L.kids.forEach(function(k){h+=fortOne(k.name,k.bd)});
+  if(validBd(L.me)&&validBd(L.him)){
+    var a=zodiac(L.me), b=zodiac(L.him), d=Math.abs(SIGN_ORDER.indexOf(a[0])-SIGN_ORDER.indexOf(b[0]));d=Math.min(d,12-d);
+    h+='<h3>ふたりの相性</h3><div class="fbig">'+COMP_TXT[d][0]+'</div><p class="muted" style="margin:4px 0 0">'+a[0]+'（'+a[3]+'）× '+b[0]+'（'+b[3]+'）。'+COMP_TXT[d][1]+'。</p>';
+  }
+  h+='</section><section class="card"><h2>タロット</h2><div class="seg" role="group" aria-label="テーマ">';
+  TOPICS.forEach(function(t){h+='<button type="button" data-act="tTopic" data-v="'+t[0]+'" aria-pressed="'+(state.tTopic===t[0])+'">'+t[1]+'</button>'});
+  h+='</div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn rose" data-act="draw" data-v="1" style="flex:1">今日の1枚</button><button type="button" class="btn ghost" data-act="draw" data-v="3" style="flex:1">3枚引く</button></div>';
+  if(state.tarot)h+='<div class="tarot">'+state.tarot.map(function(c){var t=TAROT[c.i];return '<div class="tc"><div class="pos">'+c.pos+'・'+c.topic+'</div><h3>'+t[0]+(c.rv?'<span class="rv">逆位置</span>':'')+'</h3><p>'+(c.rv?t[2]:(c.tp==='love'?t[3]:t[1]))+'</p></div>'}).join('')+'</div>';
+  h+='<p class="muted" style="margin:10px 0 0;font-size:12px">占いは楽しみと気持ちの整理用。決めるのはいつも自分。</p></section>';
+  return h;
+}
+function drawTarot(n){
+  var pos=n===1?['今日の1枚']:['過去','現在','未来'], pool=TAROT.map(function(x,i){return i}), tp=state.tTopic, tn=TOPICS.filter(function(t){return t[0]===tp})[0][1];
+  state.tarot=pos.map(function(p){var i=pool.splice(Math.floor(Math.random()*pool.length),1)[0];return {i:i,pos:p,rv:Math.random()<0.3,tp:tp,topic:tn}});
+}
+
 /* アドバイス */
 function vAdv(){
   var adv=buildAdvice();
-  var h='<section class="card"><h2>あなたへのアドバイス<small>'+adv.length+'件</small></h2>'+advHtml(adv);
-  if(!profile().sex)h+='<p class="muted" style="margin:8px 0 0;font-size:12px">「私」タブで性別を選ぶと、体脂肪率の目安も見てアドバイスします。</p>';
+  var h='<div style="margin-bottom:10px"><button type="button" class="iconbtn" data-tab="home" aria-label="ホームにもどる">'+ICON.back+'</button></div>'+'<section class="card"><h2>あなたへのアドバイス<small>'+adv.length+'件</small></h2>'+advHtml(adv);
   h+='<p class="muted" style="margin:8px 0 0;font-size:11px">記録から自動で出している目安です。持病がある・体調が気になるときは医師に相談してください。</p></section>';
   h+='<section class="card"><h2>今日のヒント<small>毎日入れかわります</small></h2>'+tipHtml(dailyTips(3))+'</section>';
-  h+='<section class="card"><h2>ヒント集<small>全'+TIPS.length+'件</small></h2><div class="mchips" role="group" aria-label="カテゴリ">';
-  TIP_CATS.forEach(function(c){var n=TIPS.filter(function(t){return t[0]===c}).length;h+='<button type="button" data-act="tipCat" data-v="'+c+'" aria-pressed="'+(state.tipCat===c)+'">'+c+'（'+n+'）</button>'});
-  h+='</div>'+tipHtml(TIPS.filter(function(t){return t[0]===state.tipCat}))+'</section>';
   return h;
 }
 
 /* 私 */
 function vMe(){
   var p=profile(), g=p.goal, h='';
-  h+='<section class="card"><h2>からだの目標</h2><div class="field" style="margin-bottom:12px"><span class="lb">性別（体脂肪率の目安に使います）</span><div class="seg" role="group" aria-label="性別">';
-  [['f','女性'],['m','男性']].forEach(function(o){h+='<button type="button" data-act="setSex" data-v="'+o[0]+'" aria-pressed="'+(p.sex===o[0])+'">'+o[1]+'</button>'});
-  h+='</div></div><div class="grid2">';
+  h+='<section class="card"><h2>からだの目標</h2>';
+  h+='<div class="grid2">';
   h+='<div class="field"><label for="pHeight">身長</label><div class="unit"><input id="pHeight" type="number" inputmode="decimal" step="0.1" data-p="height" value="'+esc(p.height)+'"><span>cm</span></div></div><div></div>';
   [['weightNow','体重（はじめ）','kg'],['weightGoal','体重（目標）','kg'],['fatNow','体脂肪率（はじめ）','%'],['fatGoal','体脂肪率（目標）','%']].forEach(function(f){
     h+='<div class="field"><label for="g'+f[0]+'">'+f[1]+'</label><div class="unit"><input id="g'+f[0]+'" type="number" inputmode="decimal" step="0.1" data-g="'+f[0]+'" value="'+esc(g[f[0]])+'"><span>'+f[2]+'</span></div></div>';
@@ -624,9 +989,11 @@ function vMe(){
   h+='</div><div class="field" style="margin-top:10px"><label for="gdeadline">いつまでに</label><input id="gdeadline" type="date" data-g="deadline" value="'+esc(g.deadline)+'"></div>';
   if(g.deadline){var left=diffDays(today(),g.deadline);h+='<p class="muted" style="margin:8px 0 0">期限まで あと <b style="color:var(--ink)">'+Math.max(0,left)+'日</b></p>'}
   h+='<p class="muted" style="margin:8px 0 0;font-size:12px">身長はInBodyのデータがあれば自動で計算するので、空欄でも大丈夫です。</p></section>';
+  h+=vLTarget();
   h+='<section class="card"><h2>理想の私</h2><p class="muted" style="margin:0">なりたい自分を言葉にしておこう。気持ちがゆらいだときに読み返す場所です。</p>';
   VISION_Q.forEach(function(q,i){h+='<div class="vq"><em>'+pad(i+1)+'</em><label for="v'+i+'">'+q+'</label></div><textarea id="v'+i+'" class="short" data-v="'+i+'">'+esc(p.vision[i])+'</textarea>'});
   h+='</section>';
+  h+=vLVision();
   h+='<section class="card"><h2>データのバックアップ</h2><p class="muted" style="margin:0 0 10px">記録はこのiPhoneの中だけに保存されています。ときどき「バックアップを保存」でファイルにして、OneDriveなどに入れておくと機種変更のときも安心です。</p>';
   h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-act="saveBackup">バックアップを保存</button><label class="btn ghost filebtn">ファイルから復元<input type="file" accept="application/json,.json" data-restore="1"></label></div>';
   h+='<p class="muted" id="bkMsg" style="margin:8px 0 0"></p></section>';
@@ -636,7 +1003,7 @@ function vMe(){
 /* ================= バックアップ ================= */
 function restoreBackup(o){
   if(!o||o.app!=='jibun-techo'||!o.docs)throw new Error('bad');
-  Object.keys(o.docs).forEach(function(k){if(/^(profile|inbody|meta|e-\d+|d-\d{4}-\d\d-\d\d)$/.test(k))docs[k]=JSON.parse(JSON.stringify(o.docs[k]))});
+  Object.keys(o.docs).forEach(function(k){if(/^(profile|inbody|meta|love|e-\d+|l-\d+|d-\d{4}-\d\d-\d\d)$/.test(k))docs[k]=JSON.parse(JSON.stringify(o.docs[k]))});
   if(!o.docs.meta||!(o.docs.meta.v>=2)){docs.meta={v:1};migrate()}
   lsWrite();
 }
@@ -686,6 +1053,61 @@ function onClick(ev){
       if(b.dataset.sure){delete docs.inbody;lsWrite();render(true);setStatus('InBodyのデータを消しました')}
       else{b.dataset.sure='1';b.textContent='本当に消す（もう一度タップ）'}
       break;
+    case 'loveSec':state.loveSec=b.dataset.v;render(true);break;
+    case 'roadDone':case 'todoDone':
+      var Ld=loveData(), arr=a==='roadDone'?Ld.road:Ld.todo;
+      arr.forEach(function(x){if(x.id===b.dataset.v)x.done=!x.done});put('love',Ld);render(true);break;
+    case 'roadDel':case 'todoDel':
+      if(b.dataset.sure){var Lx=loveData(), key=a==='roadDel'?'road':'todo';Lx[key]=Lx[key].filter(function(x){return x.id!==b.dataset.v});put('love',Lx);render(true)}
+      else{b.dataset.sure='1';b.textContent='本当に消す'}
+      break;
+    case 'roadAdd':
+      var rw=document.getElementById('rWhen').value, rt=document.getElementById('rTitle').value.trim();
+      if(!/^\d{4}-\d\d$/.test(rw)||!rt){document.getElementById('rMsg').textContent='年月と内容を入れてください。';break}
+      var La=loveData();La.road.push({id:'r'+Date.now(),when:rw,title:rt,done:false});put('love',La);render(true);break;
+    case 'todoAdd':
+      var tt=document.getElementById('tText').value.trim();if(!tt)break;
+      var Lt=loveData();Lt.todo.push({id:'t'+Date.now(),t:tt,done:false});put('love',Lt);render(true);break;
+    case 'lwrite':openLWrite(null);break;
+    case 'lopen':var le=get(b.dataset.v);if(le)openLWrite(le);break;
+    case 'lcancel':state.tab='love';state.loveSec='log';state.ledit=null;render();break;
+    case 'lheart':var hv=+b.dataset.v, le2=state.ledit;le2.heart=le2.heart===hv?0:hv;render(true);break;
+    case 'ltag':var lt=b.dataset.v, le3=state.ledit, li=le3.tags.indexOf(lt);if(li>=0)le3.tags.splice(li,1);else le3.tags.push(lt);render(true);break;
+    case 'lnext':state.ledit.prompt=(state.ledit.prompt+1)%LOVE_PROMPTS.length;render(true);break;
+    case 'lsave':
+      var le4=state.ledit;
+      if(!(le4.heart||le4.tags.length||le4.answer||le4.memo)){setStatus('何か1つ入れてください');break}
+      var lrec=JSON.parse(JSON.stringify(le4));delete lrec.isNew;if(!lrec.answer)lrec.prompt=-1;
+      put(lrec.id,lrec);state.tab='love';state.loveSec='log';state.ledit=null;render();setStatus('保存しました');break;
+    case 'ldel':
+      if(b.dataset.sure){delete docs[state.ledit.id];lsWrite();state.tab='love';state.loveSec='log';state.ledit=null;render();setStatus('消しました')}
+      else{b.dataset.sure='1';b.textContent='本当に消す（もう一度タップ）'}
+      break;
+    case 'setBodyDeadline':p.goal.deadline=loveData().target;put('profile',p);render(true);setStatus('期限をそろえました');break;
+    case 'ptDone':var Lp=loveData();Lp.talk.points.forEach(function(x){if(x.id===b.dataset.v)x.done=!x.done});put('love',Lp);render(true);break;
+    case 'ptDel':
+      if(b.dataset.sure){var Lp2=loveData();Lp2.talk.points=Lp2.talk.points.filter(function(x){return x.id!==b.dataset.v});put('love',Lp2);render(true)}
+      else{b.dataset.sure='1';b.textContent='本当に消す'}
+      break;
+    case 'ptAdd':var pt=document.getElementById('ptText').value.trim();if(!pt)break;var Lp3=loveData();Lp3.talk.points.push({id:'p'+Date.now(),t:pt,done:false});put('love',Lp3);render(true);break;
+    case 'tkAdd':
+      var tkd=document.getElementById('tkDate').value, n1=document.getElementById('tkDecided').value.trim(), n2=document.getElementById('tkHis').value.trim(), n3=document.getElementById('tkMine').value.trim();
+      if(!validBd(tkd)||!(n1||n2||n3)){document.getElementById('tkMsg').textContent='日付と、どれか1つを入れてください。';break}
+      var Lt2=loveData();Lt2.talk.notes.push({id:'n'+Date.now(),date:tkd,decided:n1,his:n2,mine:n3});put('love',Lt2);render(true);setStatus('話し合いを記録しました');break;
+    case 'tkDel':
+      if(b.dataset.sure){var Lt3=loveData();Lt3.talk.notes=Lt3.talk.notes.filter(function(x){return x.id!==b.dataset.v});put('love',Lt3);render(true)}
+      else{b.dataset.sure='1';b.textContent='本当に消す'}
+      break;
+    case 'kidAdd':
+      var kn=document.getElementById('kName').value.trim(), kb=document.getElementById('kBd').value, ka=document.getElementById('kAfter').value;
+      if(!kn||!validBd(kb)){document.getElementById('kMsg').textContent='呼び方と生年月日を入れてください。';break}
+      var Lk=loveData();Lk.kids.push({id:'k'+Date.now(),name:kn,bd:kb,after:ka});put('love',Lk);render(true);break;
+    case 'kidDel':
+      if(b.dataset.sure){var Lk2=loveData();Lk2.kids=Lk2.kids.filter(function(x){return x.id!==b.dataset.v});put('love',Lk2);render(true)}
+      else{b.dataset.sure='1';b.textContent='本当に消す'}
+      break;
+    case 'tTopic':state.tTopic=b.dataset.v;render(true);break;
+    case 'draw':drawTarot(+b.dataset.v);render(true);break;
     case 'saveBackup':
       var msg=document.getElementById('bkMsg'), name='jibun-techo-'+today()+'.json';
       var file=new File([JSON.stringify({app:'jibun-techo',v:3,savedAt:new Date().toISOString(),docs:docs})],name,{type:'application/json'});
@@ -703,6 +1125,9 @@ function onInput(ev){
     else e[d.w]=t.value;
     return;
   }
+  if(d.lw!==undefined&&state.ledit){state.ledit[d.lw]=t.value;return}
+  if(d.lv!==undefined){var Lv=loveData();Lv.vision[+d.lv]=t.value;put('love',Lv);return}
+  if(d.love){var Ll=loveData();if(t.value)Ll[d.love]=t.value;put('love',Ll);return}
   p=profile();
   if(d.v!==undefined){p.vision[+d.v]=t.value;put('profile',p);return}
   if(d.g){p.goal[d.g]=t.value;put('profile',p);return}
@@ -711,7 +1136,8 @@ function onInput(ev){
 function onChange(ev){
   var t=ev.target;
   if(t.dataset.w==='date'||t.dataset.w==='time'){render(true);return}
-  if(t.dataset.g==='deadline'){render(true);return}
+  if(t.dataset.g==='deadline'||t.dataset.love){render(true);return}
+  if(t.dataset.kidafter){var Lc=loveData();Lc.kids.forEach(function(k){if(k.id===t.dataset.kidafter)k.after=t.value});put('love',Lc);render(true);return}
   if(t.dataset.inbody){
     var fi=t.files&&t.files[0];if(!fi)return;
     fi.text().then(function(x){var n=importInBody(x);render(true);var mm=document.getElementById('ibMsg');if(mm)mm.textContent=n?n+'回分の測定を取り込みました。':'新しい測定はありませんでした。'})
