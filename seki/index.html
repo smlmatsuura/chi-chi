@@ -120,6 +120,24 @@ function adjPairs(t){const n=t.seats,o=[];if(t.shape==='vert'||t.shape==='rect')
 function adjScore(t,seat,pr){let s=0;for(const[a,b]of pr){const x=seat[a],y=seat[b];if(!x||!y)continue;for(const r of S.rules)if((r.a===x&&r.b===y)||(r.a===y&&r.b===x))s+=r.type==='good'?1:-1}return s}
 function improveAdj(t,seat,mov){const pr=adjPairs(t),pos=[...Array(t.seats).keys()].filter(k=>seat[k]&&mov.has(seat[k]));if(pos.length<2)return;let cur=adjScore(t,seat,pr);
   for(let i=0;i<120;i++){const a=pos[Math.random()*pos.length|0],b=pos[Math.random()*pos.length|0];if(a===b)continue;[seat[a],seat[b]]=[seat[b],seat[a]];const n=adjScore(t,seat,pr);if(n>=cur)cur=n;else[seat[a],seat[b]]=[seat[b],seat[a]]}}
+/* 長い机：各列を4番・8番側（下）から詰める。指定席の人は同じ列で1つ隣までならずらす */
+const isLong=t=>t.shape==='vert'||t.shape==='rect';
+function colRow(t,k){const L=Math.ceil(t.seats/2);return k<L?[0,k]:[1,k-L]}
+function shiftCost(t,want,got){const[a,x]=colRow(t,want),[b,y]=colRow(t,got);if(a!==b)return 200;const d=Math.abs(x-y);return d===0?0:d===1?5:60*d}
+function placeLong(t,fl,mobN,m){
+  const n=t.seats,L=Math.ceil(n/2),R=n-L,A=[...Array(L).keys()],B=[...Array(R).keys()].map(i=>i+L),isE=k=>t.easy.includes(k),eAll=t.easy.length;
+  let best=null;
+  for(let a=Math.max(0,m-R);a<=Math.min(m,L);a++){const b=m-a;
+    for(let oa=0;oa<=L-a;oa++)for(let ob=0;ob<=R-b;ob++){
+      const occ=A.slice(L-a-oa,L-oa).concat(B.slice(R-b-ob,R-ob));
+      let cost=(oa+ob)*30+Math.abs(a-b)*4+Math.max(0,Math.min(mobN,eAll)-occ.filter(isE).length)*50+Math.random()*0.5;
+      let bm=null,bc=Infinity;
+      const go=(i,usedS,c,mp)=>{if(c>=bc)return;if(i===fl.length){bc=c;bm=mp.slice();return}
+        for(const k of occ){if(usedS.has(k))continue;usedS.add(k);mp.push([fl[i].id,k]);go(i+1,usedS,c+shiftCost(t,fl[i].k,k),mp);mp.pop();usedS.delete(k)}};
+      go(0,new Set(),0,[]);if(!bm)continue;cost+=bc;
+      if(!best||cost<best.cost)best={cost,occ,map:bm}}}
+  return best||{occ:[],map:[]};
+}
 function solve(ids){
   const tb=S.tables;let cands=[],best=-Infinity;const fx=fixedMap(ids);curFx=fx;
   {const capFree=tb.filter(t=>!t.reserved).reduce((a,t)=>a+t.seats,0)-Object.values(fx).filter(f=>!T(f.t).reserved).length;curOver=Math.max(0,ids.filter(i=>!fx[i]).length-capFree)}
@@ -145,7 +163,9 @@ function solve(ids){
   const of=pool[Math.random()*pool.length|0],res={};
   for(const t of tb){const m=ids.filter(i=>of[i]===t.id&&!fx[i]),mob=shuffle(m.filter(i=>P(i).mob)),oth=shuffle(m.filter(i=>!P(i).mob));
     const seat=Array(t.seats).fill(null);for(const i in fx)if(fx[i].t===t.id)seat[fx[i].k]=i;
-    const isE=k=>t.easy.includes(k),use=pickSeats(t,seat,m.length,mob.length);
+    const isE=k=>t.easy.includes(k);let use;
+    if(isLong(t)){const fl=Object.keys(fx).filter(i=>fx[i].t===t.id).map(i=>({id:i,k:fx[i].k})),pl=placeLong(t,fl,mob.length,m.length+fl.length);seat.fill(null);for(const[i,k]of pl.map)seat[k]=i;use=pl.occ.filter(k=>!seat[k])}
+    else use=pickSeats(t,seat,m.length,mob.length);
     const ez=shuffle(use.filter(isE)),rest=shuffle(use.filter(k=>!isE(k)));
     for(const i of mob){const k=ez.length?ez.pop():rest.pop();seat[k]=i}
     const left=shuffle(ez.concat(rest));for(const i of oth)seat[left.pop()]=i;improveAdj(t,seat,new Set(oth));res[t.id]=seat}
@@ -160,7 +180,7 @@ function issues(){
     if(r.type==='good'&&!same)out.push(['ok','一緒がいい：'+n+' は別テーブルです（席の都合）'])}
   for(const id in of){const p=P(id);if(p?.allow?.length&&!p.allow.includes(of[id]))out.push(['ng',p.name+' さんは指定テーブル以外になっています'])}
   for(const t of S.tables)(S.result[t.id]||[]).forEach((i,k)=>{if(i&&P(i)?.mob&&!t.easy.includes(k))out.push(['ng',P(i).name+' さん（'+MOB[P(i).mob]+'）が通りにくい席（'+t.name+' '+(k+1)+'番）です'])});
-  for(const id of Object.keys(of)){const ps=P(id)?.prefs||[];if(ps.length&&!ps.some(f=>f.t==='*'?S.tables.some(t=>S.result[t.id]?.[f.k]===id):S.result[f.t]?.[f.k]===id))out.push(['far',P(id).name+' さんは'+(ps.length>1?'指定席（第1〜第'+ps.length+'希望）':'指定席')+'が空いていなかったので別の席です'])}
+  for(const id of Object.keys(of)){const ps=P(id)?.prefs||[];if(ps.length&&!ps.some(f=>f.t==='*'?S.tables.some(t=>{const k=S.result[t.id]?.indexOf(id);return k>=0&&(k===f.k||(isLong(t)&&shiftCost(t,f.k,k)<=5))}):(()=>{const t=T(f.t),k=S.result[f.t]?.indexOf(id);return k>=0&&(k===f.k||(isLong(t)&&shiftCost(t,f.k,k)<=5))})()))out.push(['far',P(id).name+' さんは'+(ps.length>1?'指定席（第1〜第'+ps.length+'希望）':'指定席')+'が空いていなかったので別の席です'])}
   return out;
 }
 function textOut(){
