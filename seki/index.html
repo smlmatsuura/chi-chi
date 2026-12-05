@@ -65,7 +65,7 @@ function sample(){
 }
 let S=ls.get(KEY)||sample();
 if(!S.plan||!S.plan.date||S.plan.date<ymd(new Date())){S.plan={date:tomorrow(),ids:[]};S.result=null}
-function norm(){S.tables.forEach(t=>{t.easy=(t.easy||[]).filter(k=>k<t.seats);t.shape=['rect','vert','round','hex'].includes(t.shape)?t.shape:'rect'});S.people.forEach(p=>{p.allow=p.allow||[];if(!p.prefs)p.prefs=p.fixed?[p.fixed]:[];delete p.fixed;p.prefs=p.prefs.filter(f=>f&&(f.t==='*'?S.tables.some(t=>f.k<t.seats):(()=>{const ft=S.tables.find(t=>t.id===f.t);return ft&&f.k<ft.seats})())).slice(0,3);p.mob=p.mob===true?'wc':['wc','walker'].includes(p.mob)?p.mob:'';p.days=p.days||[false,true,true,true,true,true,false]});S.rules=S.rules||[]}
+function norm(){S.tables.forEach(t=>{t.easy=(t.easy||[]).filter(k=>k<t.seats);t.shape=['rect','vert','round','hex'].includes(t.shape)?t.shape:'rect';if(t.reserved===undefined)t.reserved=t.shape==='round'||t.shape==='hex'});S.people.forEach(p=>{p.allow=p.allow||[];if(!p.prefs)p.prefs=p.fixed?[p.fixed]:[];delete p.fixed;p.prefs=p.prefs.filter(f=>f&&(f.t==='*'?S.tables.some(t=>f.k<t.seats):(()=>{const ft=S.tables.find(t=>t.id===f.t);return ft&&f.k<ft.seats})())).slice(0,3);p.mob=p.mob===true?'wc':['wc','walker'].includes(p.mob)?p.mob:'';p.over=!!p.over;p.days=p.days||[false,true,true,true,true,true,false]});S.rules=S.rules||[]}
 norm();
 const ui=Object.assign({tab:'plan'},ss.get('seki-ui')||{});
 let sel=null,msg='',armed=null,msgT=0;
@@ -75,6 +75,7 @@ function say(m){msg=m;clearTimeout(msgT);msgT=setTimeout(()=>{msg='';render()},3
 function touch(){ls.set(KEY,S);render()}
 /* ---- 席決めロジック ---- */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let curFx={},curOver=0;
 function score(ids,of){
   let s=0;const set=new Set(ids);
   for(const r of S.rules){if(!set.has(r.a)||!set.has(r.b))continue;const same=of[r.a]===of[r.b];
@@ -83,7 +84,12 @@ function score(ids,of){
   const cap=S.tables.reduce((a,t)=>a+t.seats,0),cnt={};
   for(const id of ids)cnt[of[id]]=(cnt[of[id]]||0)+1;
   const mc={};for(const id of ids)if(P(id).mob)mc[of[id]]=(mc[of[id]]||0)+1;
-  for(const t of S.tables){const tg=ids.length*t.seats/cap;s-=((cnt[t.id]||0)-tg)**2*2;s-=Math.max(0,(mc[t.id]||0)-t.easy.length)*500}
+  /* 指定席専用テーブル：長い机が満席の分（curOver人）だけ、指定席以外の人も座らせる */
+  const R=new Set(S.tables.filter(t=>t.reserved).map(t=>t.id));let rUse=0,rBad=0;
+  for(const id of ids)if(!curFx[id]&&R.has(of[id])){rUse++;if(!P(id).over)rBad++}
+  s-=Math.max(0,rUse-curOver)*300+rBad*20;
+  const nr=S.tables.filter(t=>!R.has(t.id)),capN=nr.reduce((a,t)=>a+t.seats,0)||1,nN=ids.filter(i=>!R.has(of[i])).length;
+  for(const t of S.tables){if(!R.has(t.id)){const tg=nN*t.seats/capN;s-=((cnt[t.id]||0)-tg)**2*2}s-=Math.max(0,(mc[t.id]||0)-t.easy.length)*500}
   return s;
 }
 /* 指定席：全員の第1希望を先に、空いていなければ第2・第3希望。同じ席の取り合いは、ほかに希望がない人を優先 */
@@ -115,12 +121,13 @@ function adjScore(t,seat,pr){let s=0;for(const[a,b]of pr){const x=seat[a],y=seat
 function improveAdj(t,seat,mov){const pr=adjPairs(t),pos=[...Array(t.seats).keys()].filter(k=>seat[k]&&mov.has(seat[k]));if(pos.length<2)return;let cur=adjScore(t,seat,pr);
   for(let i=0;i<120;i++){const a=pos[Math.random()*pos.length|0],b=pos[Math.random()*pos.length|0];if(a===b)continue;[seat[a],seat[b]]=[seat[b],seat[a]];const n=adjScore(t,seat,pr);if(n>=cur)cur=n;else[seat[a],seat[b]]=[seat[b],seat[a]]}}
 function solve(ids){
-  const tb=S.tables;let cands=[],best=-Infinity;const fx=fixedMap(ids);
+  const tb=S.tables;let cands=[],best=-Infinity;const fx=fixedMap(ids);curFx=fx;
+  {const capFree=tb.filter(t=>!t.reserved).reduce((a,t)=>a+t.seats,0)-Object.values(fx).filter(f=>!T(f.t).reserved).length;curOver=Math.max(0,ids.filter(i=>!fx[i]).length-capFree)}
   for(let r=0;r<150;r++){
     const of={},cnt={};tb.forEach(t=>cnt[t.id]=0);
     for(const id in fx){of[id]=fx[id].t;cnt[fx[id].t]++}
     for(const id of shuffle(ids.filter(i=>!fx[i]))){
-      const p=P(id),free=tb.filter(t=>cnt[t.id]<t.seats),ok=free.filter(t=>!p.allow?.length||p.allow.includes(t.id));
+      const p=P(id);let free=tb.filter(t=>cnt[t.id]<t.seats&&!t.reserved);if(!free.length)free=tb.filter(t=>cnt[t.id]<t.seats);const ok=free.filter(t=>!p.allow?.length||p.allow.includes(t.id));
       const pick=(ok.length?ok:free)[Math.random()*(ok.length?ok:free).length|0];of[id]=pick.id;cnt[pick.id]++}
     let cur=score(ids,of);
     for(let k=0;k<ids.length*40;k++){
@@ -292,6 +299,7 @@ function vPerson(p){
     '<div class="lbl">利用曜日</div><div class="chips">'+[1,2,3,4,5,6,0].map(d=>'<button class="chip mini'+(p.days[d]?' on':'')+'" data-a="day" data-id="'+p.id+'" data-d="'+d+'">'+DAYS[d]+'</button>').join('')+'</div>'+
     '<div class="lbl">移動</div><div class="chips">'+Object.entries(MOB).map(([k,v])=>'<button class="chip mini'+(p.mob===k?' on':'')+'" data-a="mob" data-id="'+p.id+'" data-m="'+k+'">'+v+'</button>').join('')+'</div>'+
     '<div class="lbl">指定席（第1希望が埋まっていたら第2、第3の順）</div>'+[0,1,2].map(lv=>{const cur=p.prefs[lv];return '<div class="row" style="margin-bottom:6px"><span style="width:4.5em;font-size:14px">第'+(lv+1)+'希望</span><select data-a="fix" data-id="'+p.id+'" data-l="'+lv+'" style="flex:1;max-width:320px"'+(lv>p.prefs.length?' disabled':'')+'><option value="">なし</option><optgroup label="どのテーブルでも">'+[...Array(Math.max(...S.tables.map(t=>t.seats))).keys()].map(k=>'<option value="*:'+k+'"'+(cur&&cur.t==='*'&&cur.k===k?' selected':'')+'>どのテーブルでも '+(k+1)+'番</option>').join('')+'</optgroup><optgroup label="テーブルも指定">'+S.tables.map(t=>[...Array(t.seats).keys()].map(k=>{const on=cur&&cur.t===t.id&&cur.k===k,o=S.people.find(q=>q!==p&&q.prefs?.some(f=>f.t===t.id&&f.k===k));return'<option value="'+t.id+':'+k+'"'+(on?' selected':'')+'>'+esc(t.name)+' の '+(k+1)+'番'+(t.easy.includes(k)?'（通りやすい）':'')+(o?'　※'+esc(o.name)+'さんも指定':'')+'</option>'}).join('')).join('')+'</optgroup></select></div>'}).join('')+
+    (S.tables.some(t=>t.reserved)?'<div class="lbl">専用テーブル（'+esc(S.tables.filter(t=>t.reserved).map(t=>t.name).join('・'))+'）</div><div class="chips"><button class="chip mini'+(p.over?' on':'')+'" data-a="over" data-id="'+p.id+'">長い机がいっぱいの時は回ってもOK</button></div><p class="note">いっぱいの時は、これをONにした人から先に回します。</p>':'')+
     '<div class="lbl">座れるテーブル（決まっている人だけ）</div><div class="chips">'+S.tables.map(t=>'<button class="chip mini'+((p.allow||[]).includes(t.id)?' on':'')+'" data-a="allow" data-id="'+p.id+'" data-t="'+t.id+'">'+esc(t.name)+'</button>').join('')+'</div>'+
     [['good','OKな人（できれば同じテーブル・隣に）'],['ng','ダメな人（必ず別のテーブル）'],['far','できれば離したい人']].map(([ty,lb])=>{const rs=S.rules.filter(r=>r.type===ty&&(r.a===p.id||r.b===p.id)&&P(r.a)&&P(r.b)),others=S.people.filter(q=>q!==p&&!S.rules.some(r=>(r.a===p.id&&r.b===q.id)||(r.b===p.id&&r.a===q.id)));
       return '<div class="lbl">'+lb+'</div><div class="chips">'+rs.map(r=>'<button class="chip mini" data-a="rmr" data-id="'+r.id+'"><span class="tag '+ty+'" style="margin-right:4px">'+RS[ty]+'</span>'+esc(P(r.a===p.id?r.b:r.a).name)+' ×</button>').join('')+'</div><div class="row" style="margin-top:6px"><select id="pr-'+ty+'" style="flex:1;max-width:260px"><option value="">選んで追加</option>'+others.map(q=>'<option value="'+q.id+'">'+esc(q.name)+'</option>').join('')+'</select><button class="btn small" data-a="prule" data-id="'+p.id+'" data-t="'+ty+'">追加</button></div>'}).join('')+
@@ -316,7 +324,7 @@ function vRules(){
   return h;
 }
 function vTables(){
-  let h='<h2>テーブルと席数</h2><p class="note">上から順に、席表では左から並びます（◀▶で並べ替え）。縦長机は左の列の上から1・2・3…、続けて右の列の上から。六角・丸は一番上から時計回りです。</p><div class="list">'+S.tables.map(t=>'<div class="item row"><input value="'+esc(t.name)+'" data-a="tname" data-id="'+t.id+'" style="flex:1 1 160px"><button class="btn small" data-a="seat-" data-id="'+t.id+'">−</button><b style="min-width:3em;text-align:center">'+t.seats+'席</b><button class="btn small" data-a="seat+" data-id="'+t.id+'">＋</button><button class="btn small" data-a="tmove" data-id="'+t.id+'" data-d="-1" aria-label="左へ">◀</button><button class="btn small" data-a="tmove" data-id="'+t.id+'" data-d="1" aria-label="右へ">▶</button><button class="btn small del'+(armed===t.id?' arm':'')+'" data-a="delt" data-id="'+t.id+'">'+(armed===t.id?'もう一度で削除':'削除')+'</button><div style="flex-basis:100%"><div class="lbl">形</div><div class="chips">'+[['vert','縦長机（左右に座る）'],['rect','横長机（上下に座る）'],['hex','六角'],['round','丸']].map(([k,v])=>'<button class="chip mini'+(t.shape===k?' on':'')+'" data-a="shape" data-id="'+t.id+'" data-s="'+k+'">'+v+'</button>').join('')+'</div>'+preview(t)+'<div class="lbl">通りやすい席（図の席か番号をタップ）</div><div class="chips">'+[...Array(t.seats).keys()].map(k=>'<button class="chip mini'+(t.easy.includes(k)?' on':'')+'" data-a="easy" data-id="'+t.id+'" data-k="'+k+'">'+(k+1)+'番</button>').join('')+'</div></div></div>').join('')+'</div>';
+  let h='<h2>テーブルと席数</h2><p class="note">上から順に、席表では左から並びます（◀▶で並べ替え）。縦長机は左の列の上から1・2・3…、続けて右の列の上から。六角・丸は一番上から時計回りです。</p><div class="list">'+S.tables.map(t=>'<div class="item row"><input value="'+esc(t.name)+'" data-a="tname" data-id="'+t.id+'" style="flex:1 1 160px"><button class="btn small" data-a="seat-" data-id="'+t.id+'">−</button><b style="min-width:3em;text-align:center">'+t.seats+'席</b><button class="btn small" data-a="seat+" data-id="'+t.id+'">＋</button><button class="btn small" data-a="tmove" data-id="'+t.id+'" data-d="-1" aria-label="左へ">◀</button><button class="btn small" data-a="tmove" data-id="'+t.id+'" data-d="1" aria-label="右へ">▶</button><button class="btn small del'+(armed===t.id?' arm':'')+'" data-a="delt" data-id="'+t.id+'">'+(armed===t.id?'もう一度で削除':'削除')+'</button><div style="flex-basis:100%"><div class="lbl">形</div><div class="chips">'+[['vert','縦長机（左右に座る）'],['rect','横長机（上下に座る）'],['hex','六角'],['round','丸']].map(([k,v])=>'<button class="chip mini'+(t.shape===k?' on':'')+'" data-a="shape" data-id="'+t.id+'" data-s="'+k+'">'+v+'</button>').join('')+'</div>'+'<div class="lbl">使い方</div><div class="chips"><button class="chip mini'+(t.reserved?' on':'')+'" data-a="resv" data-id="'+t.id+'">指定席の人専用（長い机がいっぱいの時だけ他の人も）</button></div>'+preview(t)+'<div class="lbl">通りやすい席（図の席か番号をタップ）</div><div class="chips">'+[...Array(t.seats).keys()].map(k=>'<button class="chip mini'+(t.easy.includes(k)?' on':'')+'" data-a="easy" data-id="'+t.id+'" data-k="'+k+'">'+(k+1)+'番</button>').join('')+'</div></div></div>').join('')+'</div>';
   h+='<div class="row" style="margin-top:12px"><button class="btn" data-a="addt">テーブルを追加</button></div>';
   h+='<h2>バックアップ</h2><p class="note">データはこのスマホのブラウザの中だけに保存されていて、どこにも送っていません。ブラウザの履歴やデータを消すと一緒に消えるので、時々「データをコピー」して自分のメモなどに保管してください。機種変更や別のスマホに移すときは、そのテキストを「貼り付けて読み込む」で戻せます。</p><div class="row"><button class="btn" data-a="exp">データをコピー</button><button class="btn" data-a="imp">貼り付けて読み込む</button></div><div id="bk"></div>';
   return h;
@@ -343,6 +351,8 @@ root.addEventListener('click',e=>{
   if(a==='tab'){openP=null;ui.tab=b.dataset.k;ss.set('seki-ui',ui);render();scrollTo(0,0);return}
   if(a==='rmr'){S.rules=S.rules.filter(r=>r.id!==id);S.result=null;touch();return}
   if(a==='prule'){const q=document.getElementById('pr-'+b.dataset.t).value;if(!q)return;S.rules=S.rules.filter(r=>!((r.a===id&&r.b===q)||(r.a===q&&r.b===id)));S.rules.push({id:uid(),a:id,b:q,type:b.dataset.t});S.result=null;touch();return}
+  if(a==='resv'){const t=T(id);t.reserved=!t.reserved;S.result=null;touch();return}
+  if(a==='over'){const p=P(id);p.over=!p.over;S.result=null;touch();return}
   if(a==='popen'){openP=id;render();scrollTo(0,0);return}
   if(a==='pclose'){openP=null;render();scrollTo(0,0);return}
   if(a==='clear-sample'){S={v:1,tables:S.tables,people:[],rules:[],plan:{date:tomorrow(),ids:[]},result:null};ui.tab='people';touch();return}
