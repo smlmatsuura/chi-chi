@@ -70,6 +70,9 @@ norm();
 const ui=Object.assign({tab:'plan'},ss.get('seki-ui')||{});
 let sel=null,msg='',armed=null,msgT=0;
 const P=id=>S.people.find(p=>p.id===id);
+/* よみがな順（よみ未入力の人は最後、登録順） */
+const hira=v=>String(v||'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s　]/g,'');
+const sortP=list=>list.map((p,i)=>({p,i,y:hira(p.yomi)})).sort((a,b)=>a.y&&b.y?a.y.localeCompare(b.y,'ja')||a.i-b.i:a.y?-1:b.y?1:a.i-b.i).map(o=>o.p);
 const T=id=>S.tables.find(t=>t.id===id);
 function say(m){msg=m;clearTimeout(msgT);msgT=setTimeout(()=>{msg='';render()},3500)}
 function touch(){ls.set(KEY,S);render()}
@@ -298,7 +301,7 @@ function vPlan(){
   (S.sample?'<div class="sample">今は見本データが入っています。「利用者」「テーブル」タブで自分の施設に合わせて変えてください。<button class="btn small" data-a="clear-sample">見本を全部消す</button></div>':'')+
   '<h2>① 日付と利用者</h2><div class="row"><input type="date" id="date" value="'+esc(S.plan.date)+'"><button class="btn" data-a="auto">'+dw+'曜日の利用者を自動チェック</button></div>'+
   '<p class="note">来る人をタップ（オレンジ＝来る）。休みの人はタップで外す。</p>';
-  h+=S.people.length?'<div class="chips">'+S.people.map(p=>'<button class="chip'+(ids.includes(p.id)?' on':'')+'" data-a="att" data-id="'+p.id+'">'+esc(p.name)+'</button>').join('')+'</div>':'<div class="empty-state">まず「利用者」タブで名前を登録してください</div>';
+  h+=S.people.length?'<div class="chips">'+sortP(S.people).map(p=>'<button class="chip'+(ids.includes(p.id)?' on':'')+'" data-a="att" data-id="'+p.id+'">'+esc(p.name)+'</button>').join('')+'</div>':'<div class="empty-state">まず「利用者」タブで名前を登録してください</div>';
   h+='<p class="count"><b>'+ids.length+'</b> 人 ／ 席 '+cap+' 席'+(ids.length>cap?'　<span style="color:var(--ng)">席が足りません</span>':'')+'</p>';
   h+='<button class="btn main" data-a="solve"'+(ids.length&&ids.length<=cap?'':' disabled')+'>'+(S.result?'別の案にする':'席を決める')+'</button>';
   if(S.result){
@@ -316,27 +319,35 @@ function vPerson(p){
   return '<div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn small" data-a="pclose">← 一覧に戻る</button><button class="btn small del'+(armed===p.id?' arm':'')+'" data-a="delp" data-id="'+p.id+'">'+(armed===p.id?'もう一度で削除':'削除')+'</button></div>'+
     '<h2>'+esc(p.name)+'</h2>'+
     '<div class="lbl">名前</div><input data-a="pname" data-id="'+p.id+'" value="'+esc(p.name)+'" style="width:100%;max-width:360px">'+
+    '<div class="lbl">よみがな（並び順に使います。名字だけでもOK）</div><input data-a="yomi" data-id="'+p.id+'" value="'+esc(p.yomi||'')+'" placeholder="例：やまだ はなこ" style="width:100%;max-width:360px">'+
     '<div class="lbl">利用曜日</div><div class="chips">'+[1,2,3,4,5,6,0].map(d=>'<button class="chip mini'+(p.days[d]?' on':'')+'" data-a="day" data-id="'+p.id+'" data-d="'+d+'">'+DAYS[d]+'</button>').join('')+'</div>'+
     '<div class="lbl">移動</div><div class="chips">'+Object.entries(MOB).map(([k,v])=>'<button class="chip mini'+(p.mob===k?' on':'')+'" data-a="mob" data-id="'+p.id+'" data-m="'+k+'">'+v+'</button>').join('')+'</div>'+
     '<div class="lbl">指定席（第1希望が埋まっていたら第2、第3の順）</div>'+[0,1,2].map(lv=>{const cur=p.prefs[lv];return '<div class="row" style="margin-bottom:6px"><span style="width:4.5em;font-size:14px">第'+(lv+1)+'希望</span><select data-a="fix" data-id="'+p.id+'" data-l="'+lv+'" style="flex:1;max-width:320px"'+(lv>p.prefs.length?' disabled':'')+'><option value="">なし</option><optgroup label="どのテーブルでも">'+[...Array(Math.max(...S.tables.map(t=>t.seats))).keys()].map(k=>'<option value="*:'+k+'"'+(cur&&cur.t==='*'&&cur.k===k?' selected':'')+'>どのテーブルでも '+(k+1)+'番</option>').join('')+'</optgroup><optgroup label="テーブルも指定">'+S.tables.map(t=>[...Array(t.seats).keys()].map(k=>{const on=cur&&cur.t===t.id&&cur.k===k,o=S.people.find(q=>q!==p&&q.prefs?.some(f=>f.t===t.id&&f.k===k));return'<option value="'+t.id+':'+k+'"'+(on?' selected':'')+'>'+esc(t.name)+' の '+(k+1)+'番'+(t.easy.includes(k)?'（通りやすい）':'')+(o?'　※'+esc(o.name)+'さんも指定':'')+'</option>'}).join('')).join('')+'</optgroup></select></div>'}).join('')+
     (S.tables.some(t=>t.reserved)?'<div class="lbl">専用テーブル（'+esc(S.tables.filter(t=>t.reserved).map(t=>t.name).join('・'))+'）</div><div class="chips"><button class="chip mini'+(p.over?' on':'')+'" data-a="over" data-id="'+p.id+'">長い机がいっぱいの時は回ってもOK</button></div><p class="note">いっぱいの時は、これをONにした人から先に回します。</p>':'')+
     '<div class="lbl">座れるテーブル（決まっている人だけ）</div><div class="chips">'+S.tables.map(t=>'<button class="chip mini'+((p.allow||[]).includes(t.id)?' on':'')+'" data-a="allow" data-id="'+p.id+'" data-t="'+t.id+'">'+esc(t.name)+'</button>').join('')+'</div>'+
-    [['good','OKな人（できれば同じテーブル・隣に）'],['ng','ダメな人（必ず別のテーブル）'],['far','できれば離したい人']].map(([ty,lb])=>{const rs=S.rules.filter(r=>r.type===ty&&(r.a===p.id||r.b===p.id)&&P(r.a)&&P(r.b)),others=S.people.filter(q=>q!==p&&!S.rules.some(r=>(r.a===p.id&&r.b===q.id)||(r.b===p.id&&r.a===q.id)));
+    [['good','OKな人（できれば同じテーブル・隣に）'],['ng','ダメな人（必ず別のテーブル）'],['far','できれば離したい人']].map(([ty,lb])=>{const rs=S.rules.filter(r=>r.type===ty&&(r.a===p.id||r.b===p.id)&&P(r.a)&&P(r.b)),others=sortP(S.people).filter(q=>q!==p&&!S.rules.some(r=>(r.a===p.id&&r.b===q.id)||(r.b===p.id&&r.a===q.id)));
       return '<div class="lbl">'+lb+'</div><div class="chips">'+rs.map(r=>'<button class="chip mini" data-a="rmr" data-id="'+r.id+'"><span class="tag '+ty+'" style="margin-right:4px">'+RS[ty]+'</span>'+esc(P(r.a===p.id?r.b:r.a).name)+' ×</button>').join('')+'</div><div class="row" style="margin-top:6px"><select id="pr-'+ty+'" style="flex:1;max-width:260px"><option value="">選んで追加</option>'+others.map(q=>'<option value="'+q.id+'">'+esc(q.name)+'</option>').join('')+'</select><button class="btn small" data-a="prule" data-id="'+p.id+'" data-t="'+ty+'">追加</button></div>'}).join('')+
     '<div class="row" style="margin-top:20px"><button class="btn" data-a="pclose">← 一覧に戻る</button></div>';
 }
+let yomiMode=false;
+function vYomi(){
+  return '<div class="row" style="margin-top:8px"><button class="btn small" data-a="ydone">← 一覧に戻る</button></div><h2>よみがなをまとめて入力</h2><p class="note">ひらがなで入れてください（名字だけでもOK）。入れた順にあいうえお順で並びます。打ったら次の欄へ進むだけで保存されます。</p><div class="list">'+
+    S.people.map(p=>'<div class="item row"><span style="flex:1 1 9em;font-weight:700">'+esc(p.name)+'</span><input data-a="yomi" data-id="'+p.id+'" value="'+esc(p.yomi||'')+'" placeholder="よみ" style="flex:1 1 10em"></div>').join('')+
+    '</div><div class="row" style="margin-top:16px"><button class="btn main" data-a="ydone">終わり（一覧に戻る）</button></div>';
+}
 function vPeople(){
+  if(yomiMode)return vYomi();
   const p=openP&&P(openP);if(p)return vPerson(p);openP=null;
   let h='<h2>利用者 <small style="font-size:14px;color:var(--sub)">'+S.people.length+'人</small></h2>';
-h+='<div class="row"><input id="newname" placeholder="名前（例：山田 花子）" style="flex:1 1 200px"><button class="btn" data-a="addp">追加</button></div><details style="margin-top:10px"><summary>まとめて追加（1行に1人）</summary><textarea id="bulk" placeholder="田中 キヨ&#10;佐藤 ハル"></textarea><button class="btn" data-a="bulk">まとめて追加</button></details>'+
+h+='<div class="row"><input id="newname" placeholder="名前（例：山田 花子）" style="flex:1 1 200px"><button class="btn" data-a="addp">追加</button></div><details style="margin-top:10px"><summary>まとめて追加（1行に1人。「、」の後によみがなも書けます）</summary><textarea id="bulk" placeholder="田中 キヨ、たなか&#10;佐藤 ハル、さとう"></textarea><button class="btn" data-a="bulk">まとめて追加</button></details>'+
   '<p class="note" style="margin-bottom:18px">名字と名前の間にスペースを入れてください（席表は名字だけ、同じ名字がいる日は名前の1文字目を付けます）。</p>';
   h+='<input id="psearch" placeholder="名前で探す" style="width:100%;margin-bottom:10px" autocomplete="off">'+
-  '<p class="note">名前をタップすると設定を開きます。印：車＝車椅子、歩＝歩行器、指＝指定席あり。</p>';
-  h+=S.people.length?'<div class="chips" id="plist">'+S.people.map(p=>'<button class="chip" data-a="popen" data-id="'+p.id+'" data-n="'+esc(p.name.replace(/[ 　]/g,''))+'">'+esc(p.name)+(p.mob?' <span class="tag '+(p.mob==='wc'?'good':'far')+'" style="margin:0 0 0 4px">'+(p.mob==='wc'?'車':'歩')+'</span>':'')+(p.prefs?.length?' <span class="tag ng" style="margin:0 0 0 4px">指</span>':'')+'</button>').join('')+'</div>':'<div class="empty-state">まだ登録がありません</div>';
+  '<div class="row" style="justify-content:space-between;align-items:baseline"><span class="note" style="margin:0">'+(S.people.some(p=>!p.yomi)?'よみがな未入力の人は最後に並びます':'あいうえお順')+'</span><button class="btn small" data-a="yomim">よみがなをまとめて入力</button></div><p class="note">名前をタップすると設定を開きます。印：車＝車椅子、歩＝歩行器、指＝指定席あり。</p>';
+  h+=S.people.length?'<div class="chips" id="plist">'+sortP(S.people).map(p=>'<button class="chip" data-a="popen" data-id="'+p.id+'" data-n="'+esc(p.name.replace(/[ 　]/g,'')+hira(p.yomi))+'">'+esc(p.name)+(p.mob?' <span class="tag '+(p.mob==='wc'?'good':'far')+'" style="margin:0 0 0 4px">'+(p.mob==='wc'?'車':'歩')+'</span>':'')+(p.prefs?.length?' <span class="tag ng" style="margin:0 0 0 4px">指</span>':'')+'</button>').join('')+'</div>':'<div class="empty-state">まだ登録がありません</div>';
   return h;
 }
 function vRules(){
-  const opt=S.people.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
+  const opt=sortP(S.people).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
   let h='<h2>相性の登録</h2><div class="row"><select id="ra"><option value="">1人目</option>'+opt+'</select><select id="rb"><option value="">2人目</option>'+opt+'</select><select id="rt">'+Object.entries(RT).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button class="btn" data-a="addr">登録</button></div>'+
   '<p class="note">ダメは必ず別のテーブル、できれば離すは席に余裕があれば別のテーブル（同じテーブルでも隣にはしない）、OKはなるべく同じテーブルの隣か向かいにします。利用者の設定画面からも登録できます。</p>';
   const rs=S.rules.filter(r=>P(r.a)&&P(r.b));
@@ -368,11 +379,13 @@ root.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||/INPUT|SELECT/.test(b.tagName))return;const a=b.dataset.a,id=b.dataset.id;
   sel=null;
   if(!/^del/.test(a))armed=null;
-  if(a==='tab'){openP=null;ui.tab=b.dataset.k;ss.set('seki-ui',ui);render();scrollTo(0,0);return}
+  if(a==='tab'){openP=null;yomiMode=false;ui.tab=b.dataset.k;ss.set('seki-ui',ui);render();scrollTo(0,0);return}
   if(a==='rmr'){S.rules=S.rules.filter(r=>r.id!==id);S.result=null;touch();return}
   if(a==='prule'){const q=document.getElementById('pr-'+b.dataset.t).value;if(!q)return;S.rules=S.rules.filter(r=>!((r.a===id&&r.b===q)||(r.a===q&&r.b===id)));S.rules.push({id:uid(),a:id,b:q,type:b.dataset.t});S.result=null;touch();return}
   if(a==='resv'){const t=T(id);t.reserved=!t.reserved;S.result=null;touch();return}
   if(a==='over'){const p=P(id);p.over=!p.over;S.result=null;touch();return}
+  if(a==='yomim'){yomiMode=true;render();scrollTo(0,0);return}
+  if(a==='ydone'){yomiMode=false;render();scrollTo(0,0);return}
   if(a==='popen'){openP=id;render();scrollTo(0,0);return}
   if(a==='pclose'){openP=null;render();scrollTo(0,0);return}
   if(a==='clear-sample'){S={v:1,tables:S.tables,people:[],rules:[],plan:{date:tomorrow(),ids:[]},result:null};ui.tab='people';touch();return}
@@ -383,7 +396,7 @@ root.addEventListener('click',e=>{
   if(a==='copy'){const s=textOut(),o=document.getElementById('copyout');
     navigator.clipboard?.writeText(s).then(()=>{say('コピーしました。LINEに貼り付けできます');render()},()=>{o.innerHTML='<textarea readonly>'+esc(s)+'</textarea>'})??(o.innerHTML='<textarea readonly>'+esc(s)+'</textarea>');return}
   if(a==='addp'){const n=document.getElementById('newname').value.trim();if(!n)return;S.people.push({id:uid(),name:n,days:[false,true,true,true,true,true,false],allow:[],mob:'',prefs:[]});if(S.sample)S.sample=false;touch();document.getElementById('newname')?.focus();return}
-  if(a==='bulk'){const ex=new Set(S.people.map(p=>p.name));const ns=document.getElementById('bulk').value.split(/[\n、,]+/).map(v=>v.trim()).filter(v=>v&&!ex.has(v));ns.forEach(n=>{ex.add(n);S.people.push({id:uid(),name:n,days:[false,true,true,true,true,true,false],allow:[],mob:'',prefs:[]})});if(ns.length&&S.sample)S.sample=false;say(ns.length+'人追加しました');touch();return}
+  if(a==='bulk'){const ex=new Set(S.people.map(p=>p.name));let c=0;document.getElementById('bulk').value.split(/\n+/).forEach(l=>{const[n,y]=l.split(/[、,，]/).map(v=>(v||'').trim());if(!n||ex.has(n))return;ex.add(n);c++;S.people.push({id:uid(),name:n,yomi:y||'',days:[false,true,true,true,true,true,false],allow:[],mob:'',prefs:[]})});if(c&&S.sample)S.sample=false;say(c+'人追加しました');touch();return}
   if(a==='day'){const p=P(id);p.days[+b.dataset.d]=!p.days[+b.dataset.d];touch();return}
   if(a==='rot'){ui.rot=!isRot();ss.set('seki-ui',ui);chartURL='';render();return}
   if(a==='pdf'||a==='png'||a==='print'){saveFile(a);return}
@@ -411,10 +424,11 @@ root.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='date'&&el.value){S.plan.date=el.value;S.result=null;touch()}
   if(el.dataset.a==='fix'){const p=P(el.dataset.id),lv=+el.dataset.l;if(el.value){const[t,k]=el.value.split(':');p.prefs[lv]={t,k:+k};p.prefs=p.prefs.filter(Boolean)}else p.prefs.splice(lv,1);S.result=null;touch()}
+  if(el.dataset.a==='yomi'){const p=P(el.dataset.id);p.yomi=el.value.trim();ls.set(KEY,S);if(!yomiMode)render()}
   if(el.dataset.a==='pname'){const p=P(el.dataset.id);const v=el.value.trim();if(v){p.name=v;touch()}}
   if(el.dataset.a==='tname'){const t=T(el.dataset.id);t.name=el.value.trim()||t.name;touch()}
 });
-root.addEventListener('input',e=>{if(e.target.id!=='psearch')return;const q=e.target.value.replace(/[ 　]/g,'');document.querySelectorAll('#plist [data-n]').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none')});
+root.addEventListener('input',e=>{if(e.target.id!=='psearch')return;const q=hira(e.target.value);document.querySelectorAll('#plist [data-n]').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none')});
 root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newname')root.querySelector('[data-a=addp]').click()});
 render();
 }</script></body></html>
