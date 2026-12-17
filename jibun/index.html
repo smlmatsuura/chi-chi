@@ -218,7 +218,7 @@ var TIPS=[
 ['筋トレ','筋肉痛のときは','強い筋肉痛があるときは、その部位を休ませて別の部位を鍛えるか、軽いストレッチやウォーキングにしましょう。'],
 ['筋トレ','ウォーミングアップ','いきなり始めず、腕や脚を回す・その場足踏みなど3〜5分体を温めると、ケガ予防と動きやすさにつながります。'],
 ['筋トレ','体重が増えても焦らない','筋トレを始めると、筋肉や水分で一時的に体重が増えることがあります。体脂肪率やウエストも一緒に見ましょう。'],
-['筋トレ','ヒップアップに','お尻を鍛えるなら、ヒップリフト（仰向けで膝を立ててお尻を持ち上げる）やランジがおすすめです。'],
+['筋トレ','ヒップアップに','お尻を鍛えるなら、ヒップリフト（仰向けで膝を立彼お尻を持ち上げる）やランジがおすすめです。'],
 ['有酸素','まずは歩数を増やす','ひと駅歩く・階段を使う・遠い駐車場に停めるなど、日常の動きを増やすのが一番続けやすい運動です。'],
 ['有酸素','筋トレ→有酸素の順','両方やる日は、筋トレを先、有酸素運動をあとにすると、脂肪が燃えやすい状態で歩けます。'],
 ['有酸素','早歩きで十分','息が少しはずむくらいの早歩きを20〜30分。走らなくても、しっかり体脂肪は使われます。'],
@@ -286,35 +286,26 @@ var TIPS=[
 var TIP_CATS=['食事','筋トレ','有酸素','生活','気持ち'];
 
 /* ================= 恋愛・結婚 ================= */
-var DEFAULT_ROAD=[
-  ['2027-01','ててと本気で話す（結婚したい気持ちと、2030年3月までという期限を伝える）'],
-  ['2027-03','ててから返事をもらう（3/30はちえの誕生日）'],
-  ['2027-04','ててが法人化。ちえは社員に（今の仕事を辞める）'],
-  ['2027-04','てての娘さんが高校入学'],
-  ['2028-08','約束を形にする（婚約・両家へのあいさつ・住まいの話）'],
-  ['2029-01','新生活の準備（住む場所・家族の形を決める）'],
-  ['2030-03','てての娘さんが高校卒業'],
-  ['2030-04','入籍・新生活スタート（目標）']
-];
-var DEFAULT_TODO=['ててに「結婚したい」と伝える（1〜3月）','「2030年3月までに結婚」の期限を伝える','ててに返事の期限を決めてもらう','社員になる条件（給料・立場）を書面にする','SMLを閉じずに休業にできるか確認する','婚約・あいさつ・住まいの話を始める（2028年〜）'];
-var CHECKPOINTS=[['2027-07','【確認】ててからはっきりした返事が出ている'],['2028-12','【確認】婚約・両家へのあいさつ・住まいの話が実際に動いている'],['2029-12','【確認】新居や籍を入れる日が具体的に決まっている']];
+var DEFAULT_ROAD=[];
+var DEFAULT_TODO=[];
+var CHECKPOINTS=[];
 var CRITERIA=[
-  ['🟢','続ける','「絶対する」に時期がつく。「2030年3月に結婚しよう」「娘が卒業したら籍を入れる」のように、いつかを言葉にしてくれる。'],
-  ['🟡','様子を見る','時期はまだ考え中。でも「いつまでに決めるか」は約束してくれる（例：夏までに）。その期限が来ても決まらなければ🔴として考える。'],
-  ['🔴','考え直す','「絶対する」とは言うけど、時期の話になると毎回はぐらかす。話をそらす・怒る・期限を決めることすら嫌がる。']
+  ['🟢','続ける','時期について、具体的な言葉をもらえた。'],
+  ['🟡','様子を見る','時期はまだ考え中。でも「いつまでに決めるか」は約束してくれる。その期限が来ても決まらなければ🔴として考える。'],
+  ['🔴','考え直す','時期の話になると毎回はぐらかす。話をそらす・怒る・期限を決めることすら嫌がる。']
 ];
-var DEFAULT_POINTS=['結婚したいと思っていること（10年ずっと変わっていない）','2030年3月（娘さんの高校卒業）までに結婚したい','いつまでに返事をくれるか決めてほしい','会社に入る前に、結婚のこともはっきりさせたい','社員になる条件（給料・立場）を書面にしたい'];
+var DEFAULT_POINTS=[];
 var YEAR_NOTE={
-  2026:'土星が牡羊座に入り、生き方を組み直す時期。答えを急がず、本音を整理する年。',
-  2027:'決断の年。7月までは気持ちを伝えやすい。会社に入る前に、結婚の約束もセットで話す。',
-  2028:'区切りの年。8月から結婚運のピーク。約束を形にしていく。',
-  2029:'始まりの年。秋まで結婚運のピークが続く。新生活の段取りを。',
-  2030:'約束の年。ちえは「結びつき」、ててには「家庭」の年。'
+  2026:'生き方を組み直す時期。答えを急がず、本音を整理する年。',
+  2027:'決断の年。伝えたいことは早めに言葉にする。',
+  2028:'区切りの年。約束を形にしていく。',
+  2029:'始まりの年。新生活の段取りを。',
+  2030:'結びつきの年。'
 };
 var LOVE_TAGS=['デート','話し合い','将来の話','うれしい','モヤモヤ','ケンカ','仲直り','ひとり時間'];
 var HEARTS=['しんどい','モヤモヤ','ふつう','いい感じ','しあわせ'];
-var LOVE_PROMPTS=['ててのどんなところが好き？','最近うれしかったことは？','モヤモヤしていることを正直に','2030年の春、どんな気持ちでいたい？','ててに伝えたいこと','我慢しすぎていることはない？','ふたりで行きたい場所','今日、自分を大事にできた？','結婚したらやりたいこと','ててにしてほしいこと','ててにしてあげたいこと','ひとりの時間に何をした？','安心できたのはどんな時？','10年前の自分にひとこと','今の気持ちを点数にすると？'];
-var LOVE_VISION=['2030年の春、どんな私でいたい？','結婚の日、どんな姿でいたい？（体・見た目）','ててに約束してほしいこと（ゆずれないこと）','自分のために続けたいこと','3年後のふたりは、どんな毎日を送ってる？'];
+var LOVE_PROMPTS=['彼のどんなところが好き？','最近うれしかったことは？','モヤモヤしていることを正直に','2030年の春、どんな気持ちでいたい？','彼に伝えたいこと','我慢しすぎていることはない？','ふたりで行きたい場所','今日、自分を大事にできた？','結婚したらやりたいこと','彼にしてほしいこと','彼にしてあげたいこと','ひとりの時間に何をした？','安心できたのはどんな時？','10年前の自分にひとこと','今の気持ちを点数にすると？'];
+var LOVE_VISION=['2030年の春、どんな私でいたい？','結婚の日、どんな姿でいたい？（体・見た目）','彼に約束してほしいこと（ゆずれないこと）','自分のために続けたいこと','3年後のふたりは、どんな毎日を送ってる？'];
 var LP_TXT={1:'リーダー。自分で道を切り開く',2:'協調と思いやりの人',3:'明るく表現する人',4:'コツコツ土台を作る人',5:'自由と変化の人。動くほど輝く',6:'愛情深く、家族を守る人',7:'深く考える探究者',8:'仕事とお金に強い実力者',9:'大きな心で人を包む人',11:'繊細で直感が鋭い。調和を大事にする',22:'大きなことを形にする人',33:'無償の愛の人'};
 var PY_TXT={1:'始まり。新しいことを始める',2:'結びつき。パートナーと協力',3:'楽しむ。広がる・表現する',4:'土台。コツコツ固める',5:'変化。動いて自由に',6:'家庭・愛情。家族のことを決める',7:'内省。立ち止まって考える',8:'決断と結果。仕事とお金',9:'区切り。手放して整理',11:'直感と結びつき（2の特別版）',22:'大きな土台づくり（4の特別版）',33:'愛情と家庭（6の特別版）'};
 var SIGNS=[['山羊座',1,19,'地'],['水瓶座',2,18,'風'],['魚座',3,20,'水'],['牡羊座',4,19,'火'],['牡牛座',5,20,'地'],['双子座',6,21,'風'],['蟹座',7,22,'水'],['獅子座',8,22,'火'],['乙女座',9,22,'地'],['天秤座',10,23,'風'],['蠍座',11,22,'水'],['射手座',12,21,'火'],['山羊座',12,31,'地']];
@@ -410,7 +401,7 @@ function profile(){
 function loveData(){
   var L=docs.love, i=0;
   if(!L){
-    L={target:'2030-03-31',me:'1988-03-30',him:'1981-01-18',vision:['','','','',''],
+    L={target:'',me:'',him:'',vision:['','','','',''],
       road:DEFAULT_ROAD.map(function(r){i++;return {id:'r'+i,when:r[0],title:r[1],done:false}}),
       todo:DEFAULT_TODO.map(function(t){i++;return {id:'t'+i,t:t,done:false}})};
     docs.love=L;
@@ -635,7 +626,7 @@ function buildAdvice(){
     if(nx.when<ym)add('warn','恋愛','予定の時期が過ぎています','「'+nx.title+'」は'+ymJa(nx.when)+'の予定でした。できていたら恋愛タブでチェックを、まだなら新しい時期を決め直しましょう。');
     else if(nx.when<=nm)add('tip','恋愛','もうすぐ：'+nx.title,ymJa(nx.when)+'の予定です。何を伝えたいか、先にメモしておくと落ち着いて動けます。');
   }
-  if(t<'2027-04-01'&&!(L.vision[2]||'').trim())add('tip','恋愛','話し合いの前に書いておこう','「私」タブの「ててに約束してほしいこと」が空欄です。ゆずれないことを先に言葉にしておくと、本番で迷わず伝えられます。');
+  if(t<'2027-04-01'&&!(L.vision[2]||'').trim())add('tip','恋愛','話し合いの前に書いておこう','「私」タブの「彼に約束してほしいこと」が空欄です。ゆずれないことを先に言葉にしておくと、本番で迷わず伝えられます。');
   var left=diffDays(t,L.target);
   if(left>0&&left<=365)add('tip','恋愛','約束の日まで1年を切りました','あと'+left+'日。住まい・お金・子どもたちのことなど、新生活の段取りを具体的に進める時期です。');
   if(p.goal.deadline&&p.goal.deadline!==L.target)add('tip','目標','期限をそろえてみる？','からだの目標の期限と約束の日がちがいます。「私」タブでそろえると、目標がひとつにまとまります。');
@@ -643,10 +634,10 @@ function buildAdvice(){
   if(L.todo.length&&td>=Math.ceil(L.todo.length/2))add('good','恋愛','やることが進んでいます','やることチェックが'+td+' / '+L.todo.length+'まで進みました。一歩ずつ、ちゃんと前に進んでいます。');
   var les=loveEntries(), l10=les.slice(0,10), lh=les.slice(0,5).map(function(e){return e.heart}).filter(Boolean);
   if(lh.length>=3&&avgOf(lh)<=2)add('tip','恋愛','気持ちが沈みがちです','最近の恋愛の記録で、しんどい・モヤモヤが続いています。ひとりで抱え込まず、信頼できる人に話したり、自分のための時間をとったりしてみてください。');
-  else if(lh.length>=3&&avgOf(lh)>=4)add('good','恋愛','いい感じが続いています','最近の記録は「いい感じ」「しあわせ」が多めです。うれしかったことは、ててにも言葉で伝えてみて。');
+  else if(lh.length>=3&&avgOf(lh)>=4)add('good','恋愛','いい感じが続いています','最近の記録は「いい感じ」「しあわせ」が多めです。うれしかったことは、彼にも言葉で伝えてみて。');
   var moya=l10.filter(function(e){return (e.tags||[]).indexOf('モヤモヤ')>=0}).length;
   if(moya>=3)add('tip','恋愛','モヤモヤが続いています','最近10回のうち'+moya+'回がモヤモヤ。何が引っかかっているのか書き出して、話し合いで伝えることにまとめておきましょう。');
-  if(!les.length)add('tip','恋愛','恋愛の記録を書いてみよう','恋愛タブの「記録」で、ててとのことや自分の気持ちを残せます。続けると、自分の本音が見えてきます。');
+  if(!les.length)add('tip','恋愛','恋愛の記録を書いてみよう','恋愛タブの「記録」で、彼とのことや自分の気持ちを残せます。続けると、自分の本音が見えてきます。');
   else{var lg=diffDays(les[0].at,t);if(lg>=14)add('tip','恋愛','恋愛の記録、'+lg+'日ぶりです','ひとことだけでも大丈夫。気持ちの流れが見えると、話し合いのときに役立ちます。')}
 
   var order={warn:0,tip:1,good:2};
@@ -838,19 +829,19 @@ function vTalk(){
   var h='<section class="card"><h2>伝えたいこと<small>伝えたらチェック</small></h2>';
   h+=T.points.length?T.points.map(function(x){return '<div class="rrow"><button type="button" class="ck" data-act="ptDone" data-v="'+esc(x.id)+'" aria-pressed="'+!!x.done+'"><span class="box" aria-hidden="true">✓</span><span class="t">'+esc(x.t)+'</span></button><button type="button" class="linkbtn" data-act="ptDel" data-v="'+esc(x.id)+'" aria-label="この項目を消す" style="color:var(--sub)">消す</button></div>'}).join(''):'<p class="muted">まだありません。</p>';
   h+='<div class="addrow"><label class="sr" for="ptText">伝えたいこと</label><input id="ptText" type="text" placeholder="伝えたいことを追加"><button type="button" class="btn rose" data-act="ptAdd">追加</button></div>';
-  h+='</section><section class="card" style="border-color:#EACCD3"><h2>答えを聞いたら、どうするか</h2><p style="margin:0 0 6px;font-size:14px;line-height:1.7">結婚は「絶対する」と約束してもらっている。だから話し合いのテーマは<b>「いつするか」</b>。時期をもらうのは、ててを疑うことではなく、その言葉を形にしてもらうこと。</p>';
+  h+='</section><section class="card" style="border-color:#EACCD3"><h2>答えを聞いたら、どうするか</h2><p style="margin:0 0 6px;font-size:14px;line-height:1.7">話し合いで大事なのは<b>「いつするか」</b>。時期をもらうのは、相手を疑うことではなく、その言葉を形にしてもらうこと。</p>';
   CRITERIA.forEach(function(c){h+='<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+c[0]+' '+c[1]+'</b><p style="margin:2px 0 0;font-size:14px;line-height:1.7">'+c[2]+'</p></div>'});
   h+='<h3>待つと決めても、途中で確認する</h3><p style="margin:0;font-size:14px;line-height:1.8">2027年夏まで：返事が出ている<br>2028年中：婚約・あいさつ・住まいが実際に動いている<br>2029年中：新居や籍を入れる日が決まっている</p><p class="muted" style="margin:6px 0 0;font-size:12px">ロードマップにも【確認】として入っています。どこかで止まったら、考え直すタイミング。</p>';
-  h+='<h3>仕事のこと</h3><p style="margin:0;font-size:14px;line-height:1.8">恋愛がどうなっても、仕事は一緒に続けたい。だから仕事は恋愛と切り分けて、条件（給料・立場・辞めるときのこと）を最初に書面にしておく。</p>';
-  h+='<h3>ゆずれないこと</h3>'+(ng?'<p style="margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(ng)+'</p>':'<p class="muted" style="margin:0">「私」タブの「ててに約束してほしいこと」に書くと、ここにも出ます。</p>')+'</section>';
+  h+='';
+  h+='<h3>ゆずれないこと</h3>'+(ng?'<p style="margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(ng)+'</p>':'<p class="muted" style="margin:0">「私」タブの「彼に約束してほしいこと」に書くと、ここにも出ます。</p>')+'</section>';
   h+='<section class="card"><h2>話し合いの記録</h2><div class="field"><label for="tkDate">話した日</label><input id="tkDate" type="date" value="'+today()+'"></div>';
-  [['tkDecided','決まったこと','例：2030年3月までに結婚する。返事は3月までにもらう'],['tkHis','ててが言ったこと',''],['tkMine','自分の気持ち・次にやること','']].forEach(function(f){h+='<div class="field" style="margin-top:10px"><label for="'+f[0]+'">'+f[1]+'</label><textarea id="'+f[0]+'" class="short" placeholder="'+f[2]+'"></textarea></div>'});
+  [['tkDecided','決まったこと','例：返事は○月までにもらう'],['tkHis','彼が言ったこと',''],['tkMine','自分の気持ち・次にやること','']].forEach(function(f){h+='<div class="field" style="margin-top:10px"><label for="'+f[0]+'">'+f[1]+'</label><textarea id="'+f[0]+'" class="short" placeholder="'+f[2]+'"></textarea></div>'});
   h+='<div style="margin-top:10px"><button type="button" class="btn rose" data-act="tkAdd">記録する</button></div><p class="muted" id="tkMsg" style="margin:6px 0 0"></p></section>';
   if(T.notes.length){
     h+='<section class="card"><h2>これまでの話し合い<small>'+T.notes.length+'回</small></h2>';
     T.notes.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(n){
       h+='<div style="border-bottom:1px solid var(--line);padding:10px 0"><div class="when" style="font-family:var(--mincho);font-weight:700;display:flex;justify-content:space-between;align-items:center">'+fmtAt(n.date)+'<button type="button" class="linkbtn" data-act="tkDel" data-v="'+esc(n.id)+'" style="color:var(--sub)">消す</button></div>';
-      [['決まったこと',n.decided],['ててが言ったこと',n.his],['自分の気持ち・次にやること',n.mine]].forEach(function(r){if(r[1])h+='<div style="margin-top:6px"><span class="tag" style="background:var(--rose-soft)">'+r[0]+'</span><p style="margin:4px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(r[1])+'</p></div>'});
+      [['決まったこと',n.decided],['彼が言ったこと',n.his],['自分の気持ち・次にやること',n.mine]].forEach(function(r){if(r[1])h+='<div style="margin-top:6px"><span class="tag" style="background:var(--rose-soft)">'+r[0]+'</span><p style="margin:4px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(r[1])+'</p></div>'});
       h+='</div>';
     });
     h+='</section>';
@@ -906,7 +897,7 @@ function lEntryRow(e){
 function vLLog(){
   var es=loveEntries();
   var h='<div style="margin-bottom:12px"><button type="button" class="btn big rose" data-act="lwrite">'+ICON.pen+'恋愛の記録を書く</button></div>';
-  if(!es.length)return h+'<section class="card empty"><p class="muted">ててとのこと、自分の気持ち。<br>書いておくと、話し合いのときに自分の本音が見えてきます。</p></section>';
+  if(!es.length)return h+'<section class="card empty"><p class="muted">彼とのこと、自分の気持ち。<br>書いておくと、話し合いのときに自分の本音が見えてきます。</p></section>';
   var hs=es.slice(0,10).map(function(e){return e.heart}).filter(Boolean);
   if(hs.length>=3)h+='<p class="muted" style="margin:0 0 8px">最近'+hs.length+'回の気持ちの平均：<b style="color:var(--rose)">'+HEARTS[Math.round(avgOf(hs))-1]+'</b></p>';
   var cur='', body='';
@@ -926,14 +917,14 @@ function vLWrite(){
   h+='</div><div class="field" style="margin-top:12px"><span class="lb">できごと</span><div class="chips">'+LOVE_TAGS.map(function(t){return '<button type="button" class="chip love" data-act="ltag" data-v="'+esc(t)+'" aria-pressed="'+(e.tags.indexOf(t)>=0)+'">'+esc(t)+'</button>'}).join('')+'</div></div></section>';
   if(e.prompt<0)e.prompt=0;
   h+='<section class="card prompt love"><div class="label">お題（答えなくてもOK）</div><div class="q">'+esc(LOVE_PROMPTS[e.prompt])+'</div><label class="sr" for="lAns">お題への答え</label><textarea id="lAns" class="short" data-lw="answer">'+esc(e.answer)+'</textarea><div style="text-align:right"><button type="button" class="linkbtn" data-act="lnext" style="color:var(--rose)">別のお題にする</button></div></section>';
-  h+='<section class="card"><h2>メモ</h2><label class="sr" for="lMemo">メモ</label><textarea id="lMemo" data-lw="memo" placeholder="ててとのこと、気づいたこと、なんでも">'+esc(e.memo)+'</textarea></section>';
+  h+='<section class="card"><h2>メモ</h2><label class="sr" for="lMemo">メモ</label><textarea id="lMemo" data-lw="memo" placeholder="彼とのこと、気づいたこと、なんでも">'+esc(e.memo)+'</textarea></section>';
   h+='<div style="margin-bottom:12px"><button type="button" class="btn big rose" data-act="lsave">保存する</button></div>';
   if(!e.isNew)h+='<div style="text-align:center"><button type="button" class="btn danger" data-act="ldel">この記録を消す</button></div>';
   return h;
 }
 function vLTarget(){
   var L=loveData(), p=profile();
-  var h='<section class="card" style="border-color:#EACCD3"><h2>約束の日</h2><div class="field"><label for="lTarget">いつまでに</label><input id="lTarget" type="date" data-love="target" value="'+esc(L.target)+'"></div><p class="muted" style="margin:8px 0 0">てての娘さんの高校卒業（2030年3月）を区切りにしています。</p>';
+  var h='<section class="card" style="border-color:#EACCD3"><h2>約束の日</h2><div class="field"><label for="lTarget">いつまでに</label><input id="lTarget" type="date" data-love="target" value="'+esc(L.target)+'"></div>';
   if(p.goal.deadline!==L.target)h+='<div style="margin-top:10px"><button type="button" class="btn ghost" data-act="setBodyDeadline">からだの目標の期限を約束の日にそろえる</button></div>';
   return h+'</section>';
 }
@@ -949,8 +940,8 @@ function fortOne(name,bd){
   return '<h3>'+esc(name)+'</h3><div class="fbig">'+z[0]+'・運命数 '+nshow(lp)+'</div><p class="muted" style="margin:4px 0 0">'+SIGN_TXT[z[0]]+'。'+LP_TXT[lp]+'。</p><div class="pyg">'+ys+'</div>';
 }
 function vFort(){
-  var L=loveData(), h='<section class="card"><h2>生年月日で占う</h2><div class="grid2"><div class="field"><label for="fMe">ちえ</label><input id="fMe" type="date" data-love="me" value="'+esc(L.me)+'"></div><div class="field"><label for="fHim">てて</label><input id="fHim" type="date" data-love="him" value="'+esc(L.him)+'"></div></div>';
-  h+=fortOne('ちえ',L.me)+fortOne('てて',L.him);
+  var L=loveData(), h='<section class="card"><h2>生年月日で占う</h2><div class="grid2"><div class="field"><label for="fMe">わたし</label><input id="fMe" type="date" data-love="me" value="'+esc(L.me)+'"></div><div class="field"><label for="fHim">彼</label><input id="fHim" type="date" data-love="him" value="'+esc(L.him)+'"></div></div>';
+  h+=fortOne('わたし',L.me)+fortOne('彼',L.him);
   L.kids.forEach(function(k){h+=fortOne(k.name,k.bd)});
   if(validBd(L.me)&&validBd(L.him)){
     var a=zodiac(L.me), b=zodiac(L.him), d=Math.abs(SIGN_ORDER.indexOf(a[0])-SIGN_ORDER.indexOf(b[0]));d=Math.min(d,12-d);
